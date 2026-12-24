@@ -84,6 +84,14 @@ test('WS /ws rejects disallowed origin and accepts itch.zone origin', async (t) 
     (err) => err.statusCode === 403,
   );
 
+  await assert.rejects(
+    () => connectWs(wsUrl, { headers: { Origin: 'https://evil-itch.io' } }),
+    (err) => err.statusCode === 403,
+  );
+
+  const wsItch = await connectWs(wsUrl, { headers: { Origin: 'https://itch.io' } });
+  wsItch.close();
+
   const ws = await connectWs(wsUrl, { headers: { Origin: 'https://html-classic.itch.zone' } });
   ws.close();
 });

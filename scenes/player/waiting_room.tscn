@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://dbpwfx30x1c7l"]
+
+[ext_resource type="Script" uid="uid://cfqc3vrhcxvv5" path="res://scripts/ui/waiting_room.gd" id="1_75b0b"]
+[ext_resource type="Script" uid="uid://cmyyuae5rglsa" path="res://scripts/ui/safe_margin.gd" id="2_7ava7"]
+[ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="3_fo073"]
+[ext_resource type="Script" uid="uid://7lu3rki4uwh7" path="res://scripts/ui/draw_pad.gd" id="4_i4234"]
+[ext_resource type="PackedScene" uid="uid://2omvyjtiyskt" path="res://scenes/shared/event_toast.tscn" id="5_fo073"]
+[ext_resource type="PackedScene" uid="uid://djwqndxjs1v8b" path="res://scenes/shared/countdown_overlay.tscn" id="6_i4234"]
+
+[node name="WaitingRoom" type="Control" unique_id=1947311930]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_75b0b")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=2085655590]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.28, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="." unique_id=2140523835]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("2_7ava7")
+
+[node name="Stack" type="VBoxContainer" parent="SafeMargin" unique_id=260729944]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Dialog" type="PanelContainer" parent="SafeMargin/Stack" unique_id=1764198128]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="SafeMargin/Stack/Dialog" unique_id=210837618]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Row" type="HBoxContainer" parent="SafeMargin/Stack/Dialog/Margin" unique_id=1332020120]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EditCharacter" type="Button" parent="SafeMargin/Stack/Dialog/Margin/Row" unique_id=376598191]
+custom_minimum_size = Vector2(88, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 19
+text = "Edit"
+
+[node name="Center" type="VBoxContainer" parent="SafeMargin/Stack/Dialog/Margin/Row" unique_id=682907699]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Heading" type="Label" parent="SafeMargin/Stack/Dialog/Margin/Row/Center" unique_id=1362662823]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 26
+text = "Waiting for host to start..."
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SafeMargin/Stack/Dialog/Margin/Row/Center" unique_id=1464786078]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 17
+text = "Doodle while you wait!"
+horizontal_alignment = 1
+
+[node name="TestBoard" type="Button" parent="SafeMargin/Stack/Dialog/Margin/Row" unique_id=1083726936]
+custom_minimum_size = Vector2(124, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 18
+text = "Play Board"
+
+[node name="CanvasPanel" type="PanelContainer" parent="SafeMargin/Stack" unique_id=1741290258]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="SafeMargin/Stack/CanvasPanel" unique_id=1587434740]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="DrawPad" type="Control" parent="SafeMargin/Stack/CanvasPanel/Margin" unique_id=1243547912]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("4_i4234")
+
+[node name="Toolbar" type="HFlowContainer" parent="SafeMargin/Stack" unique_id=1288094502]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 8
+alignment = 1
+
+[node name="Colors" type="HBoxContainer" parent="SafeMargin/Stack/Toolbar" unique_id=829103777]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Color0" type="Button" parent="SafeMargin/Stack/Toolbar/Colors" unique_id=1550296134]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Color1" type="Button" parent="SafeMargin/Stack/Toolbar/Colors" unique_id=2132352183]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Color2" type="Button" parent="SafeMargin/Stack/Toolbar/Colors" unique_id=1682297661]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Color3" type="Button" parent="SafeMargin/Stack/Toolbar/Colors" unique_id=719386220]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Color4" type="Button" parent="SafeMargin/Stack/Toolbar/Colors" unique_id=164420007]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Color5" type="Button" parent="SafeMargin/Stack/Toolbar/Colors" unique_id=1744182938]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Sizes" type="HBoxContainer" parent="SafeMargin/Stack/Toolbar" unique_id=247986004]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="S" type="Button" parent="SafeMargin/Stack/Toolbar/Sizes" unique_id=1265394892]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 18
+text = "S"
+
+[node name="M" type="Button" parent="SafeMargin/Stack/Toolbar/Sizes" unique_id=1439185809]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 18
+text = "M"
+
+[node name="L" type="Button" parent="SafeMargin/Stack/Toolbar/Sizes" unique_id=2010749615]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 18
+text = "L"
+
+[node name="Actions" type="HBoxContainer" parent="SafeMargin/Stack/Toolbar" unique_id=1097175598]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Undo" type="Button" parent="SafeMargin/Stack/Toolbar/Actions" unique_id=621865803]
+custom_minimum_size = Vector2(84, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 18
+text = "Undo"
+
+[node name="Clear" type="Button" parent="SafeMargin/Stack/Toolbar/Actions" unique_id=1914668473]
+custom_minimum_size = Vector2(84, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_fo073")
+theme_override_font_sizes/font_size = 18
+text = "Clear"
+
+[node name="ToastAnchor" type="MarginContainer" parent="." unique_id=1839141494]
+layout_mode = 0
+anchor_right = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 96
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Toast" parent="ToastAnchor" unique_id=1896468439 instance=ExtResource("5_fo073")]
+layout_mode = 2
+
+[node name="Countdown" parent="." unique_id=1294122322 instance=ExtResource("6_i4234")]
+layout_mode = 1
+
+[connection signal="pressed" from="SafeMargin/Stack/Dialog/Margin/Row/EditCharacter" to="." method="_on_edit_pressed"]
+[connection signal="pressed" from="SafeMargin/Stack/Dialog/Margin/Row/TestBoard" to="." method="_on_play_board_pressed"]
+[connection signal="pressed" from="SafeMargin/Stack/Toolbar/Actions/Undo" to="." method="_on_undo_pressed"]
+[connection signal="pressed" from="SafeMargin/Stack/Toolbar/Actions/Clear" to="." method="_on_clear_pressed"]

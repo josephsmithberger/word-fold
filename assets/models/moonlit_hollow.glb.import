@@ -23,12 +23,12 @@ nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
-meshes/ensure_tangents=true
+meshes/ensure_tangents=false
 meshes/generate_lods=false
 meshes/create_shadow_meshes=false
 meshes/light_baking=1
 meshes/lightmap_texel_size=0.2
-meshes/force_disable_compression=true
+meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
@@ -39,7 +39,15 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Winter palette": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/winter_palette.tres",
+"use_external/path": "uid://b6enjq1lptn8a"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=3
 gltf/texture_map_mode=1

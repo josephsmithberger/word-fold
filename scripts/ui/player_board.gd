@@ -3,6 +3,7 @@ extends VBoxContainer
 
 signal preview_changed(word: String)
 signal word_submitted(path: PackedInt32Array)
+signal side_folded(side: int, folded: bool)
 
 @onready var _letters: LetterBoard = $MiddleRow/LetterBoard
 @onready var _handles: Array[FoldHandle] = [
@@ -46,6 +47,8 @@ func _sync_handles() -> void:
 
 
 func _on_path_changed(word: String, _path: PackedInt32Array) -> void:
+	if not _path.is_empty():
+		Sfx.play(Sfx.TAP, -13, 0.9 + mini(_path.size(), 12) * 0.08)
 	preview_changed.emit(word)
 
 
@@ -80,12 +83,27 @@ func _on_release(side: int, commit: bool) -> void:
 	if _side != side:
 		return
 	if commit:
-		_data.toggle_side(side)
+		var toggled := _data.toggle_side(side)
 		_sync_handles()
+		if toggled:
+			Sfx.play(Sfx.PAPER, -7, 1.0 if _data.folded_sides[side] else 0.8)
+			side_folded.emit(side, _data.folded_sides[side])
 	var target := 1.0 if commit else 0.0
 	_settle = create_tween()
 	_settle.tween_method(_turn, _progress, target, 0.08 + absf(target - _progress) * 0.2).set_trans(Tween.TRANS_SINE)
 	_settle.tween_callback(_reset_fold)
+
+
+func apply_remote_fold(side: int, folded: bool) -> void:
+	if not _data or side < 0 or side >= 4:
+		return
+	if _side == side:
+		_reset_fold()
+	if _data.folded_sides[side] != folded:
+		Sfx.play(Sfx.PAPER, -10, 1.0 if folded else 0.8)
+	_data.folded_sides[side] = folded
+	_sync_handles()
+	_letters.refresh_tiles()
 
 
 func _reset_fold() -> void:

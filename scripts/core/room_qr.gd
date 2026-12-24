@@ -9,8 +9,13 @@ const FORMAT := 0x77c4 # Level L, mask 0
 const QUIET := 4
 
 
-static func make(code: String) -> ImageTexture:
-	var payload := (URL + code).to_utf8_buffer()
+static func make(code: String, base_url: String = "") -> ImageTexture:
+	var full_url := URL + code
+	if not base_url.is_empty():
+		var candidate := base_url.trim_suffix("/") + "/?room=" + code
+		if candidate.to_utf8_buffer().size() <= DATA_BYTES - 2:
+			full_url = candidate
+	var payload := full_url.to_utf8_buffer()
 	assert(payload.size() <= DATA_BYTES - 2)
 	var data := PackedByteArray([0x40 | (payload.size() >> 4)])
 	var carry := payload.size() << 4

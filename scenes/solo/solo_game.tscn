@@ -5,6 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://c4ahupbpkspwn" path="res://scenes/player/player_board.tscn" id="3_rxr5u"]
 [ext_resource type="Script" uid="uid://cmyyuae5rglsa" path="res://scripts/ui/safe_margin.gd" id="3_tg2lv"]
 [ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="4_78fgm"]
+[ext_resource type="Script" uid="uid://c0ijb48ovfvl2" path="res://scripts/ui/winner_crown.gd" id="6_ea05q"]
+[ext_resource type="PackedScene" uid="uid://cpi2uokm78nag" path="res://scenes/shared/player_character.tscn" id="7_2ffs0"]
+[ext_resource type="Script" uid="uid://cu85lw3o60avt" path="res://scripts/ui/confetti_overlay.gd" id="8_nv815"]
+[ext_resource type="PackedScene" uid="uid://2omvyjtiyskt" path="res://scenes/shared/event_toast.tscn" id="9_teo7u"]
+[ext_resource type="PackedScene" uid="uid://djwqndxjs1v8b" path="res://scenes/shared/countdown_overlay.tscn" id="10_c2fvb"]
+
+[sub_resource type="Environment" id="Environment_63aou"]
+background_mode = 1
+background_color = Color(0.16, 0.21, 0.34, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.84, 1, 1)
+ambient_light_energy = 0.72
 
 [node name="SoloGame" type="Control" unique_id=1432877744]
 layout_mode = 3
@@ -128,13 +140,13 @@ layout_mode = 2
 [node name="Margin" type="MarginContainer" parent="RoundOverOverlay/SummaryPanel" unique_id=2092645130]
 layout_mode = 2
 theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
+theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_bottom = 14
 
 [node name="VBox" type="VBoxContainer" parent="RoundOverOverlay/SummaryPanel/Margin" unique_id=1514700811]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="SummaryTitle" type="Label" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=454518623]
 layout_mode = 2
@@ -143,6 +155,97 @@ theme_override_font_sizes/font_size = 40
 text = "Time's Up!"
 horizontal_alignment = 1
 
+[node name="WinnerShowcase" type="VBoxContainer" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=639638352]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BadgeRow" type="HBoxContainer" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase" unique_id=511061325]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Crown" type="Control" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/BadgeRow" unique_id=132317901]
+visible = false
+custom_minimum_size = Vector2(28, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("6_ea05q")
+
+[node name="RankBadge" type="Label" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/BadgeRow" unique_id=600813724]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 24
+
+[node name="BestBadge" type="Label" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/BadgeRow" unique_id=1605788777]
+visible = false
+modulate = Color(1, 0.8352941, 0.30980393, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 18
+text = "NEW BEST!"
+
+[node name="CharacterAspect" type="AspectRatioContainer" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase" unique_id=2132892181]
+custom_minimum_size = Vector2(145, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CharacterView" type="SubViewportContainer" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/CharacterAspect" unique_id=1991100696]
+layout_mode = 2
+stretch = true
+
+[node name="CharacterViewport" type="SubViewport" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/CharacterAspect/CharacterView" unique_id=989747183]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 1
+size = Vector2i(2, 2)
+render_target_update_mode = 0
+
+[node name="StageRig" type="Node3D" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/CharacterAspect/CharacterView/CharacterViewport" unique_id=184203413]
+
+[node name="Env" type="WorldEnvironment" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/CharacterAspect/CharacterView/CharacterViewport/StageRig" unique_id=318153463]
+environment = SubResource("Environment_63aou")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/CharacterAspect/CharacterView/CharacterViewport/StageRig" unique_id=229344659]
+transform = Transform3D(0.8660254, -0.23473579, 0.44147378, 0, 0.88294756, 0.46947157, -0.5, -0.4065743, 0.764655, 0, 0, 0)
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 1.2
+shadow_opacity = 0.45
+shadow_blur = 2.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 6.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/CharacterAspect/CharacterView/CharacterViewport/StageRig" unique_id=1808171321]
+transform = Transform3D(-0.81915206, 0.119253255, -0.5610424, 0, 0.9781476, 0.2079117, 0.57357645, 0.1703113, -0.80125165, 0, 0, 0)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 0.45
+
+[node name="Camera" type="Camera3D" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/CharacterAspect/CharacterView/CharacterViewport/StageRig" unique_id=642241252]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, 0, 0.88, 3.05)
+current = true
+fov = 34.0
+
+[node name="PlayerCharacter" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/CharacterAspect/CharacterView/CharacterViewport/StageRig" unique_id=126065312 instance=ExtResource("7_2ffs0")]
+
+[node name="ScoreCounter" type="Label" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase" unique_id=1536971748]
+modulate = Color(0.58431375, 0.95686275, 0.8745098, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 42
+text = "0 pts"
+horizontal_alignment = 1
+
+[node name="SkipRevealButton" type="Button" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase" unique_id=2075817715]
+visible = false
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 18
+text = "Skip"
+
 [node name="SummaryStats" type="Label" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=2116897377]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_78fgm")
@@ -150,7 +253,7 @@ theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
 [node name="FoundScroll" type="ScrollContainer" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=313095829]
-custom_minimum_size = Vector2(330, 94)
+custom_minimum_size = Vector2(310, 62)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
@@ -208,9 +311,39 @@ theme_override_fonts/font = ExtResource("4_78fgm")
 theme_override_font_sizes/font_size = 20
 text = "Main Menu"
 
+[node name="Confetti" type="Control" parent="." unique_id=130911838]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_nv815")
+
+[node name="ToastAnchor" type="MarginContainer" parent="." unique_id=805851171]
+layout_mode = 0
+anchor_right = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Toast" parent="ToastAnchor" unique_id=1896468439 instance=ExtResource("9_teo7u")]
+layout_mode = 2
+
+[node name="Countdown" parent="." unique_id=1294122322 instance=ExtResource("10_c2fvb")]
+layout_mode = 1
+
 [connection signal="pressed" from="SafeMargin/MainVBox/TopBar/Menu" to="." method="_on_menu_pressed"]
 [connection signal="preview_changed" from="SafeMargin/MainVBox/ContentBox/BoardSection/BoardAspect/BoardFrame" to="." method="_on_preview_changed"]
 [connection signal="word_submitted" from="SafeMargin/MainVBox/ContentBox/BoardSection/BoardAspect/BoardFrame" to="." method="_on_word_submitted"]
+[connection signal="pressed" from="RoundOverOverlay/SummaryPanel/Margin/VBox/WinnerShowcase/SkipRevealButton" to="." method="_on_skip_reveal_pressed"]
 [connection signal="pressed" from="RoundOverOverlay/SummaryPanel/Margin/VBox/PlayAgainButton" to="." method="_on_play_again_pressed"]
 [connection signal="pressed" from="RoundOverOverlay/SummaryPanel/Margin/VBox/NewBoardButton" to="." method="_on_new_board_pressed"]
 [connection signal="pressed" from="RoundOverOverlay/SummaryPanel/Margin/VBox/Title" to="." method="_on_title_pressed"]

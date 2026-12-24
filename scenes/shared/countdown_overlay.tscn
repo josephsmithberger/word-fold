@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://djwqndxjs1v8b"]
+
+[ext_resource type="Script" uid="uid://c75cf3td5mxt8" path="res://scripts/ui/countdown_overlay.gd" id="1_i20xt"]
+[ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="2_kqiut"]
+
+[node name="CountdownOverlay" type="Control" unique_id=1294122322]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_i20xt")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=44162645]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.07, 0.14, 0.45)
+
+[node name="Ring" type="Control" parent="." unique_id=2086282106]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="." unique_id=347242717]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NumberLabel" type="Label" parent="Center" unique_id=1376891722]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.078, 0.082, 0.145, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_kqiut")
+theme_override_font_sizes/font_size = 112
+text = "3"
+horizontal_alignment = 1

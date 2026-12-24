@@ -73,8 +73,8 @@ func test_qu_counts_as_two_letters() -> Variant:
 	if word != "quit" or word.length() != 4:
 		return "Expected quit (len 4), got %s (%d)" % [word, word.length()]
 	var res: Dictionary = WordScorer.validate_submission(path, board, _dict, {}, 3)
-	if not bool(res["accepted"]) or int(res["score"]) != 1:
-		return "Expected QUIT accepted score 1, got %s" % str(res)
+	if not bool(res["accepted"]) or int(res["score"]) != 2 or int(res["base_points"]) != 2 or int(res["length_mult"]) != 1:
+		return "Expected QUIT accepted score 2, got %s" % str(res)
 	var min4: Dictionary = WordScorer.validate_submission(path, board, _dict, {}, 4)
 	if not bool(min4["accepted"]):
 		return "Expected QUIT (len 4) to pass min_length=4"
@@ -162,15 +162,35 @@ func test_fold_permanent_and_no_fold_mode() -> Variant:
 
 
 func test_scoring_curve() -> Variant:
+	var base_cases := {
+		2: 0,
+		3: 1,
+		4: 2,
+		5: 3,
+		6: 4,
+		7: 5,
+		8: 6,
+		9: 7,
+		10: 8,
+	}
+	for length_val in base_cases.keys():
+		var got_base: int = WordScorer.base_points_for_length(int(length_val), 3)
+		if got_base != int(base_cases[length_val]):
+			return "Length %d base expected %d, got %d" % [int(length_val), int(base_cases[length_val]), got_base]
+	var mult_cases := {3: 1, 4: 1, 5: 1, 6: 2, 7: 2, 8: 3, 10: 3}
+	for length_val in mult_cases.keys():
+		var got_mult: int = WordScorer.length_multiplier(int(length_val))
+		if got_mult != int(mult_cases[length_val]):
+			return "Length %d mult expected %d, got %d" % [int(length_val), int(mult_cases[length_val]), got_mult]
 	var cases := {
 		"ab": 0,
 		"cat": 1,
-		"cats": 1,
-		"folds": 2,
-		"folded": 3,
-		"folding": 5,
-		"foldable": 11,
-		"strawberry": 11,
+		"cats": 2,
+		"folds": 3,
+		"folded": 8,
+		"folding": 10,
+		"foldable": 18,
+		"strawberry": 24,
 	}
 	for word in cases.keys():
 		var got: int = WordScorer.score_word(String(word), 3)

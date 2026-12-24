@@ -6,6 +6,10 @@
 [ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="4_o1s0g"]
 [ext_resource type="PackedScene" uid="uid://clpy6lehj7f1o" path="res://scenes/host/host_player.tscn" id="5_xkdhe"]
 [ext_resource type="PackedScene" uid="uid://srx43q6r5acf" path="res://scenes/shared/letter_board.tscn" id="6_2twbm"]
+[ext_resource type="Script" uid="uid://c0ijb48ovfvl2" path="res://scripts/ui/winner_crown.gd" id="7_xkdhe"]
+[ext_resource type="Script" uid="uid://cu85lw3o60avt" path="res://scripts/ui/confetti_overlay.gd" id="8_2twbm"]
+[ext_resource type="PackedScene" uid="uid://2omvyjtiyskt" path="res://scenes/shared/event_toast.tscn" id="9_1my1h"]
+[ext_resource type="PackedScene" uid="uid://djwqndxjs1v8b" path="res://scenes/shared/countdown_overlay.tscn" id="10_gbd6s"]
 
 [node name="HostGame" type="Control" unique_id=1077115577]
 layout_mode = 3
@@ -17,7 +21,7 @@ grow_vertical = 2
 script = ExtResource("1_0rf8j")
 
 [node name="Hollow" parent="." unique_id=1305488315 instance=ExtResource("2_541vk")]
-modulate = Color(0.78, 0.78, 0.85, 1)
+modulate = Color(0.92, 0.92, 0.96, 1)
 layout_mode = 1
 
 [node name="SafeMargin" type="MarginContainer" parent="." unique_id=1427658349]
@@ -34,20 +38,15 @@ script = ExtResource("3_e54w7")
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Header" type="HBoxContainer" parent="SafeMargin/Stack" unique_id=1700614176]
+[node name="Header" type="Control" parent="SafeMargin/Stack" unique_id=935909774]
 custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
-
-[node name="Back" type="Button" parent="SafeMargin/Stack/Header" unique_id=2024328039]
-custom_minimum_size = Vector2(136, 44)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("4_o1s0g")
-theme_override_font_sizes/font_size = 21
-text = "Menu"
+mouse_filter = 2
 
 [node name="Heading" type="Label" parent="SafeMargin/Stack/Header" unique_id=398340432]
-layout_mode = 2
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
 size_flags_horizontal = 3
 theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
 theme_override_constants/outline_size = 6
@@ -55,16 +54,39 @@ theme_override_fonts/font = ExtResource("4_o1s0g")
 theme_override_font_sizes/font_size = 48
 text = "Word Fold!"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="SafeMargin/Stack/Header" unique_id=2024328039]
+custom_minimum_size = Vector2(136, 44)
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -22.0
+offset_right = 136.0
+offset_bottom = 22.0
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 21
+text = "Menu"
 
 [node name="Preview" type="Label" parent="SafeMargin/Stack/Header" unique_id=2084405461]
 custom_minimum_size = Vector2(136, 44)
-layout_mode = 2
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -22.0
+offset_bottom = 22.0
+grow_horizontal = 0
 theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("4_o1s0g")
 theme_override_font_sizes/font_size = 21
 text = "Host preview"
-horizontal_alignment = 1
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Layout" type="BoxContainer" parent="SafeMargin/Stack" unique_id=1422853201]
 layout_mode = 2
@@ -95,29 +117,47 @@ anchor_bottom = 1.0
 
 [node name="Join" type="VBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Lobby" unique_id=1730764399]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 
 [node name="Code" type="Label" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join" unique_id=1162625339]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("4_o1s0g")
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 44
 text = "M7KP"
 horizontal_alignment = 1
 
 [node name="QR" type="TextureRect" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join" unique_id=171435890]
 texture_filter = 1
-custom_minimum_size = Vector2(222, 222)
+custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
+size_flags_horizontal = 4
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Start" type="Button" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join" unique_id=478079177]
-custom_minimum_size = Vector2(0, 60)
+[node name="Options" type="HBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join" unique_id=1244303680]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SizeOption" type="OptionButton" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join/Options" unique_id=1269492268]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_o1s0g")
-theme_override_font_sizes/font_size = 29
+theme_override_font_sizes/font_size = 20
+
+[node name="NoFoldCheck" type="CheckButton" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join/Options" unique_id=1539626491]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 20
+text = "No Fold"
+
+[node name="Start" type="Button" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join" unique_id=478079177]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 24
 text = "Start Game"
 
 [node name="Square" type="AspectRatioContainer" parent="SafeMargin/Stack/Layout/Stage" unique_id=896541345]
@@ -139,31 +179,135 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Summary" type="VBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Results" unique_id=825639219]
+[node name="SummaryPanel" type="PanelContainer" parent="SafeMargin/Stack/Layout/Stage/Results" unique_id=593222103]
 layout_mode = 2
-theme_override_constants/separation = 16
 
-[node name="Scroll" type="ScrollContainer" parent="SafeMargin/Stack/Layout/Stage/Results/Summary" unique_id=424032403]
-custom_minimum_size = Vector2(420, 312)
+[node name="Margin" type="MarginContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel" unique_id=893396495]
 layout_mode = 2
-horizontal_scroll_mode = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
 
-[node name="Words" type="Label" parent="SafeMargin/Stack/Layout/Stage/Results/Summary/Scroll" unique_id=2089917402]
+[node name="Summary" type="VBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin" unique_id=44126509]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
-theme_override_constants/outline_size = 6
+theme_override_constants/separation = 10
+
+[node name="BannerRow" type="HBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary" unique_id=598688757]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Crown" type="Control" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/BannerRow" unique_id=1628611729]
+visible = false
+custom_minimum_size = Vector2(32, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("7_xkdhe")
+
+[node name="Title" type="Label" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/BannerRow" unique_id=78145368]
+layout_mode = 2
 theme_override_fonts/font = ExtResource("4_o1s0g")
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 28
+text = "Tallying scores…"
+horizontal_alignment = 1
+
+[node name="WordSpotlight" type="PanelContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary" unique_id=476746325]
+visible = false
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/WordSpotlight" unique_id=1504032280]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/WordSpotlight/Margin" unique_id=972952663]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PhaseLabel" type="Label" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/WordSpotlight/Margin/VBox" unique_id=1149115937]
+modulate = Color(0.7137255, 0.7921569, 1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="WordRow" type="HBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/WordSpotlight/Margin/VBox" unique_id=274670676]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="WordLabel" type="Label" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/WordSpotlight/Margin/VBox/WordRow" unique_id=1511224849]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 36
+
+[node name="MultBadge" type="Label" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/WordSpotlight/Margin/VBox/WordRow" unique_id=1270784845]
+visible = false
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 22
+
+[node name="PointsLabel" type="Label" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/WordSpotlight/Margin/VBox/WordRow" unique_id=675759983]
+modulate = Color(0.6, 0.94509804, 0.83137256, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 28
+
+[node name="DetailLabel" type="Label" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/WordSpotlight/Margin/VBox" unique_id=2072747224]
+modulate = Color(0.8627451, 0.9019608, 0.96862745, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Again" type="Button" parent="SafeMargin/Stack/Layout/Stage/Results/Summary" unique_id=433735586]
-custom_minimum_size = Vector2(110, 46)
+[node name="Scroll" type="ScrollContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary" unique_id=180931402]
+custom_minimum_size = Vector2(520, 128)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/Scroll" unique_id=1108030957]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Actions" type="HBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary" unique_id=417178853]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Skip" type="Button" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/Actions" unique_id=1509355989]
+custom_minimum_size = Vector2(140, 44)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_o1s0g")
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 22
+text = "Skip Reveal"
+
+[node name="Again" type="Button" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/Actions" unique_id=1926554812]
+visible = false
+custom_minimum_size = Vector2(150, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 24
 text = "Play Again"
+
+[node name="LobbyBtn" type="Button" parent="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/Actions" unique_id=458122668]
+visible = false
+custom_minimum_size = Vector2(130, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 22
+text = "Lobby"
 
 [node name="Right" type="BoxContainer" parent="SafeMargin/Stack/Layout" unique_id=1323319770]
 layout_mode = 2
@@ -178,10 +322,38 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Bottom" type="Control" parent="SafeMargin/Stack" unique_id=733826611]
-custom_minimum_size = Vector2(0, 62)
+custom_minimum_size = Vector2(0, 168)
 layout_mode = 2
+mouse_filter = 2
+
+[node name="Confetti" type="Control" parent="." unique_id=1364605075]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_2twbm")
+
+[node name="ToastAnchor" type="MarginContainer" parent="." unique_id=1161041049]
+layout_mode = 0
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 76
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Toast" parent="ToastAnchor" unique_id=1896468439 instance=ExtResource("9_1my1h")]
+layout_mode = 2
+
+[node name="Countdown" parent="." unique_id=1294122322 instance=ExtResource("10_gbd6s")]
+layout_mode = 1
 
 [connection signal="resized" from="." to="." method="_layout_changed"]
 [connection signal="pressed" from="SafeMargin/Stack/Header/Back" to="." method="_back"]
 [connection signal="pressed" from="SafeMargin/Stack/Layout/Stage/Lobby/Join/Start" to="." method="_start"]
-[connection signal="pressed" from="SafeMargin/Stack/Layout/Stage/Results/Summary/Again" to="." method="_start"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/Actions/Skip" to="." method="_skip_reveal"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/Stage/Results/SummaryPanel/Margin/Summary/Actions/Again" to="." method="_start"]

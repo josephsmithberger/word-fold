@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://101mvjil78oo"]
+
+[ext_resource type="Script" uid="uid://bqy3ovt76vvff" path="res://scripts/ui/camera_feed.gd" id="1_lefa0"]
+
+[node name="CameraFeed" type="TextureRect" unique_id=1012874987]
+custom_minimum_size = Vector2(200, 200)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+flip_h = true
+script = ExtResource("1_lefa0")
+
+[node name="FlashOverlay" type="ColorRect" parent="." unique_id=597432207]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

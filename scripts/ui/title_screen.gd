@@ -5,6 +5,12 @@ extends Control
 
 
 func _ready() -> void:
+	if NetClient.role != NetClient.Role.NONE:
+		NetClient.leave_room()
+	var auto_code := NetClient.consume_initial_room_code()
+	if not auto_code.is_empty():
+		call_deferred("_player")
+		return
 	_menu.get_node("Solo").grab_focus()
 	var logo: Label = _menu.get_node("Label")
 	await get_tree().process_frame
@@ -22,9 +28,7 @@ func _host() -> void:
 
 
 func _player() -> void:
-	var preview := preload("res://scenes/solo/solo_game.tscn").instantiate() as SoloGame
-	preview.player_preview = true
-	get_tree().change_scene_to_node(preview)
+	get_tree().change_scene_to_file("res://scenes/player/character_creator.tscn")
 
 
 func _toggle_help() -> void:

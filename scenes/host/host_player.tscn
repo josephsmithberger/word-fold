@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://clpy6lehj7f1o"]
 
 [ext_resource type="Script" uid="uid://c2abtxrcbri6k" path="res://scripts/ui/host_player.gd" id="1_mbdk4"]
+[ext_resource type="Script" uid="uid://c0ijb48ovfvl2" path="res://scripts/ui/winner_crown.gd" id="2_5kuco"]
 [ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="2_py5di"]
 
 [node name="HostPlayer" type="PanelContainer" unique_id=1275294966]
@@ -25,7 +26,20 @@ theme_override_constants/margin_bottom = 12
 layout_mode = 2
 alignment = 1
 
-[node name="Name" type="Label" parent="Margin/Stack" unique_id=137218905]
+[node name="NameRow" type="HBoxContainer" parent="Margin/Stack" unique_id=208909007]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Crown" type="Control" parent="Margin/Stack/NameRow" unique_id=689556280]
+visible = false
+custom_minimum_size = Vector2(24, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_5kuco")
+
+[node name="Name" type="Label" parent="Margin/Stack/NameRow" unique_id=137218905]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_py5di")
 theme_override_font_sizes/font_size = 34
@@ -52,5 +66,5 @@ theme_override_colors/font_outline_color = Color(0.08627451, 0.09411765, 0.15294
 theme_override_constants/outline_size = 7
 theme_override_fonts/font = ExtResource("2_py5di")
 theme_override_font_sizes/font_size = 38
-text = "+1"
+text = "!"
 horizontal_alignment = 1

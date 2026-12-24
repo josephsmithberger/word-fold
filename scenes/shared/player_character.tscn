@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cpi2uokm78nag"]
+
+[ext_resource type="Script" uid="uid://bskxptct0tcq3" path="res://scripts/ui/player_character.gd" id="1_ax1hy"]
+[ext_resource type="PackedScene" uid="uid://ca3kb2a1m8ilt" path="res://assets/models/stickman/stickman.fbx" id="2_7ny3m"]
+[ext_resource type="Material" uid="uid://bch26fbyjp30r" path="res://assets/models/stickman/face_patch_material.tres" id="3_c3gw2"]
+[ext_resource type="ArrayMesh" uid="uid://bqlc53k4gf7ca" path="res://assets/models/stickman/face_patch_mesh.tres" id="4_oqfs6"]
+
+[node name="PlayerCharacter" type="Node3D" unique_id=126065312]
+script = ExtResource("1_ax1hy")
+
+[node name="Rig" parent="." unique_id=442879274 instance=ExtResource("2_7ny3m")]
+transform = Transform3D(0.226, 0, 0, 0, 0.226, 0, 0, 0, 0.226, 0, 0, 0)
+
+[node name="FaceAttachment" type="BoneAttachment3D" parent="." unique_id=1025265258]
+transform = Transform3D(0.22566782, 0.007513562, 0.0096721435, -0.00750442, 0.22587502, -0.0003742214, -0.009679248, 5.2501855e-05, 0.2257926, 0.036482714, 0.9142338, 0.14020301)
+bone_name = "Stickman_Joint_5"
+bone_idx = 5
+use_external_skeleton = true
+external_skeleton = NodePath("../Rig/Skeleton3D")
+
+[node name="FaceMesh" type="MeshInstance3D" parent="FaceAttachment" unique_id=844910134]
+material_override = ExtResource("3_c3gw2")
+cast_shadow = 0
+mesh = ExtResource("4_oqfs6")

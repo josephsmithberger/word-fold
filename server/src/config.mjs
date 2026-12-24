@@ -51,16 +51,22 @@ export function loadConfig(overrides = {}) {
     db: overrides.db === undefined ? dbConfig : overrides.db,
     allowedOrigins: overrides.allowedOrigins ?? (env.ALLOWED_ORIGINS ? parseOrigins(env.ALLOWED_ORIGINS) : defaultAllowed),
     allowItchOrigins: overrides.allowItchOrigins ?? parseBool(env.ALLOW_ITCH_ORIGINS, true),
+    allowLocalhostOrigins:
+      overrides.allowLocalhostOrigins ??
+      parseBool(env.ALLOW_LOCALHOST_ORIGINS, env.NODE_ENV !== 'production'),
+    dictionaryPath: overrides.dictionaryPath ?? env.DICTIONARY_PATH ?? '',
     publicClientUrl: overrides.publicClientUrl ?? (env.PUBLIC_CLIENT_URL || 'https://wordfold.josephsmithberger.com'),
   };
 }
 
-const ITCH_ORIGIN_RE = /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.itch\.(?:zone|io)$/i;
+const ITCH_ORIGIN_RE = /^https:\/\/(?:[a-z0-9-]+\.)*itch\.(?:zone|io)$/i;
+const LOCALHOST_ORIGIN_RE = /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i;
 
 export function isAllowedOrigin(origin, config) {
   if (!origin) return true;
   const normalized = String(origin).trim().replace(/\/+$/, '');
   if (config.allowedOrigins.includes(normalized)) return true;
   if (config.allowItchOrigins && ITCH_ORIGIN_RE.test(normalized)) return true;
+  if (config.allowLocalhostOrigins && LOCALHOST_ORIGIN_RE.test(normalized)) return true;
   return false;
 }

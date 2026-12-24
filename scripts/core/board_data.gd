@@ -148,3 +148,38 @@ func path_to_word(path: PackedInt32Array) -> String:
 	for idx in path:
 		out += get_letter_at(idx).to_lower()
 	return out
+
+
+static func from_network_dict(data: Dictionary) -> BoardData:
+	var board := BoardData.new()
+	board.grid_size = clampi(int(data.get("gridSize", data.get("grid_size", 5))), 5, 8)
+	board.seed_value = int(data.get("seed", data.get("seed_value", 0)))
+	board.fold_enabled = bool(data.get("foldEnabled", data.get("fold_enabled", true)))
+	board.fold_size = clampi(int(data.get("foldSize", data.get("fold_size", 1))), 1, 3)
+	board.fold_permanent = bool(data.get("foldPermanent", data.get("fold_permanent", false)))
+
+	var count := board.grid_size * board.grid_size
+	var front := PackedStringArray()
+	var back := PackedStringArray()
+	var raw_front: Variant = data.get("frontLetters", data.get("front_letters", []))
+	var raw_back: Variant = data.get("backLetters", data.get("back_letters", []))
+	if raw_front is Array or raw_front is PackedStringArray:
+		for ch in raw_front:
+			front.append(str(ch))
+	if raw_back is Array or raw_back is PackedStringArray:
+		for ch in raw_back:
+			back.append(str(ch))
+	if front.size() < count:
+		front.resize(count)
+	if back.size() < count:
+		back.resize(count)
+	board.front_letters = front
+	board.back_letters = back
+
+	var folded: Array[bool] = [false, false, false, false]
+	var raw_folded: Variant = data.get("foldedSides", data.get("folded_sides", []))
+	if raw_folded is Array:
+		for i in mini(4, raw_folded.size()):
+			folded[i] = bool(raw_folded[i])
+	board.folded_sides = folded
+	return board

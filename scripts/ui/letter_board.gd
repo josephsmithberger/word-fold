@@ -283,7 +283,7 @@ func _gui_input(event: InputEvent) -> void:
 			accept_event()
 	elif event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
-		if mb.button_index == MOUSE_BUTTON_LEFT and mb.device != InputEvent.DEVICE_ID_EMULATION:
+		if mb.button_index == MOUSE_BUTTON_LEFT:
 			if mb.pressed:
 				_start_pointer_trace(mb.position, false)
 				accept_event()
@@ -294,7 +294,7 @@ func _gui_input(event: InputEvent) -> void:
 			accept_event()
 	elif event is InputEventMouseMotion:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
-		if mm.device != InputEvent.DEVICE_ID_EMULATION and _pointer_active and not _pointer_is_touch:
+		if _pointer_active and not _pointer_is_touch:
 			_update_pointer_trace(mm.position)
 			accept_event()
 
@@ -312,8 +312,11 @@ func _input(event: InputEvent) -> void:
 				return
 		elif event is InputEventMouseButton:
 			var mb: InputEventMouseButton = event as InputEventMouseButton
-			if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed and mb.device != InputEvent.DEVICE_ID_EMULATION and not _pointer_is_touch:
-				_commit_path()
+			if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed and not _pointer_is_touch:
+				if mb.canceled:
+					clear_path()
+				else:
+					_commit_path()
 				get_viewport().set_input_as_handled()
 				return
 		elif event is InputEventScreenDrag:
@@ -326,7 +329,7 @@ func _input(event: InputEvent) -> void:
 				return
 		elif event is InputEventMouseMotion:
 			var mm: InputEventMouseMotion = event as InputEventMouseMotion
-			if mm.device != InputEvent.DEVICE_ID_EMULATION and not _pointer_is_touch:
+			if not _pointer_is_touch:
 				_update_pointer_trace(make_input_local(mm).position)
 				get_viewport().set_input_as_handled()
 				return

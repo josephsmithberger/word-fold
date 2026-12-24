@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://dqes5o2ucamq4"]
+
+[ext_resource type="Script" uid="uid://3fesbkgrw6ta" path="res://scripts/ui/character_creator.gd" id="1_ds5p0"]
+[ext_resource type="Script" uid="uid://cmyyuae5rglsa" path="res://scripts/ui/safe_margin.gd" id="2_h5yuo"]
+[ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="3_cfn5n"]
+[ext_resource type="PackedScene" uid="uid://101mvjil78oo" path="res://scenes/player/camera_feed.tscn" id="4_wv8ou"]
+[ext_resource type="Script" uid="uid://bf7nkd60ksrlb" path="res://scripts/ui/face_guide.gd" id="6_cqrrk"]
+[ext_resource type="PackedScene" uid="uid://cpi2uokm78nag" path="res://scenes/shared/player_character.tscn" id="7_f2iw7"]
+
+[sub_resource type="Environment" id="Environment_c4iom"]
+background_mode = 1
+background_color = Color(0.18, 0.24, 0.38, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.82, 1, 1)
+ambient_light_energy = 0.7
+
+[node name="CharacterCreator" type="Control" unique_id=1027530234]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ds5p0")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=735123804]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.28, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="." unique_id=304935571]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("2_h5yuo")
+
+[node name="Stack" type="VBoxContainer" parent="SafeMargin" unique_id=402106038]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="SafeMargin/Stack" unique_id=920420695]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="SafeMargin/Stack/Header" unique_id=504831280]
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 20
+text = "Back"
+
+[node name="Title" type="Label" parent="SafeMargin/Stack/Header" unique_id=1278518461]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 34
+text = "Make Your Character"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="SafeMargin/Stack/Header" unique_id=1896470872]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Layout" type="BoxContainer" parent="SafeMargin/Stack" unique_id=149681774]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="CapturePane" type="VBoxContainer" parent="SafeMargin/Stack/Layout" unique_id=1714343199]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="CameraAspect" type="AspectRatioContainer" parent="SafeMargin/Stack/Layout/CapturePane" unique_id=435454301]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CameraFrame" type="Control" parent="SafeMargin/Stack/Layout/CapturePane/CameraAspect" unique_id=477452885]
+clip_contents = true
+layout_mode = 2
+
+[node name="FeedBg" type="ColorRect" parent="SafeMargin/Stack/Layout/CapturePane/CameraAspect/CameraFrame" unique_id=1808280582]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.16, 1)
+
+[node name="CameraFeed" parent="SafeMargin/Stack/Layout/CapturePane/CameraAspect/CameraFrame" unique_id=1012874987 instance=ExtResource("4_wv8ou")]
+layout_mode = 1
+
+[node name="FaceGuide" type="Control" parent="SafeMargin/Stack/Layout/CapturePane/CameraAspect/CameraFrame" unique_id=916751353]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6_cqrrk")
+
+[node name="EnableCamera" type="Button" parent="SafeMargin/Stack/Layout/CapturePane/CameraAspect/CameraFrame" unique_id=1041569753]
+visible = false
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -24.0
+offset_right = 90.0
+offset_bottom = 24.0
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 20
+text = "Enable Camera"
+
+[node name="Status" type="Label" parent="SafeMargin/Stack/Layout/CapturePane" unique_id=1534232887]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 18
+text = "Line up your face inside the oval"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="SafeMargin/Stack/Layout/CapturePane" unique_id=324234179]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Shutter" type="Button" parent="SafeMargin/Stack/Layout/CapturePane/Buttons" unique_id=965799399]
+custom_minimum_size = Vector2(126, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 18
+text = "Snap Photo"
+
+[node name="UseDefault" type="Button" parent="SafeMargin/Stack/Layout/CapturePane/Buttons" unique_id=214810710]
+custom_minimum_size = Vector2(126, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 18
+text = "Default Face"
+
+[node name="ChoosePhoto" type="Button" parent="SafeMargin/Stack/Layout/CapturePane/Buttons" unique_id=668817634]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 18
+text = "Choose Photo"
+
+[node name="PreviewPane" type="VBoxContainer" parent="SafeMargin/Stack/Layout" unique_id=1812690471]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="PreviewAspect" type="AspectRatioContainer" parent="SafeMargin/Stack/Layout/PreviewPane" unique_id=1237753985]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PreviewView" type="SubViewportContainer" parent="SafeMargin/Stack/Layout/PreviewPane/PreviewAspect" unique_id=713703964]
+layout_mode = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="SafeMargin/Stack/Layout/PreviewPane/PreviewAspect/PreviewView" unique_id=1057421286]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 1
+size = Vector2i(280, 280)
+render_target_update_mode = 4
+
+[node name="PreviewRig" type="Node3D" parent="SafeMargin/Stack/Layout/PreviewPane/PreviewAspect/PreviewView/PreviewViewport" unique_id=168732983]
+
+[node name="Env" type="WorldEnvironment" parent="SafeMargin/Stack/Layout/PreviewPane/PreviewAspect/PreviewView/PreviewViewport/PreviewRig" unique_id=1598858336]
+environment = SubResource("Environment_c4iom")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="SafeMargin/Stack/Layout/PreviewPane/PreviewAspect/PreviewView/PreviewViewport/PreviewRig" unique_id=1905520469]
+transform = Transform3D(0.8480481, -0.24878204, 0.46789092, 0, 0.88294756, 0.46947157, -0.52991927, -0.39813447, 0.748782, 0, 0, 0)
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 1.2
+shadow_opacity = 0.45
+shadow_blur = 2.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 6.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="SafeMargin/Stack/Layout/PreviewPane/PreviewAspect/PreviewView/PreviewViewport/PreviewRig" unique_id=172732984]
+transform = Transform3D(-0.81915206, 0.119253255, -0.5610424, 0, 0.9781476, 0.2079117, 0.57357645, 0.1703113, -0.80125165, 0, 0, 0)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 0.45
+
+[node name="Camera" type="Camera3D" parent="SafeMargin/Stack/Layout/PreviewPane/PreviewAspect/PreviewView/PreviewViewport/PreviewRig" unique_id=241324511]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, 0, 0.88, 3.05)
+current = true
+fov = 34.0
+
+[node name="PlayerCharacter" parent="SafeMargin/Stack/Layout/PreviewPane/PreviewAspect/PreviewView/PreviewViewport/PreviewRig" unique_id=126065312 instance=ExtResource("7_f2iw7")]
+
+[node name="Swatches" type="HBoxContainer" parent="SafeMargin/Stack/Layout/PreviewPane" unique_id=1703995770]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Color0" type="Button" parent="SafeMargin/Stack/Layout/PreviewPane/Swatches" unique_id=204574839]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+
+[node name="Color1" type="Button" parent="SafeMargin/Stack/Layout/PreviewPane/Swatches" unique_id=408251151]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+
+[node name="Color2" type="Button" parent="SafeMargin/Stack/Layout/PreviewPane/Swatches" unique_id=566722411]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+
+[node name="Color3" type="Button" parent="SafeMargin/Stack/Layout/PreviewPane/Swatches" unique_id=1938295578]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+
+[node name="Color4" type="Button" parent="SafeMargin/Stack/Layout/PreviewPane/Swatches" unique_id=977012478]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+
+[node name="Color5" type="Button" parent="SafeMargin/Stack/Layout/PreviewPane/Swatches" unique_id=1192314429]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+
+[node name="NameInput" type="LineEdit" parent="SafeMargin/Stack/Layout/PreviewPane" unique_id=798168807]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Your name"
+alignment = 1
+max_length = 16
+
+[node name="RoomCodeInput" type="LineEdit" parent="SafeMargin/Stack/Layout/PreviewPane" unique_id=1767162628]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Room code (e.g. M7KP)"
+alignment = 1
+max_length = 4
+
+[node name="JoinButton" type="Button" parent="SafeMargin/Stack/Layout/PreviewPane" unique_id=1095603346]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 26
+disabled = true
+text = "Join Game"
+
+[node name="ErrorLabel" type="Label" parent="SafeMargin/Stack/Layout/PreviewPane" unique_id=30501491]
+visible = false
+modulate = Color(1, 0.67, 0.76, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_cfn5n")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PhotoDialog" type="FileDialog" parent="." unique_id=155043253]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png, *.jpg, *.jpeg, *.webp ; Images")
+
+[connection signal="resized" from="." to="." method="_layout_changed"]
+[connection signal="pressed" from="SafeMargin/Stack/Header/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/CapturePane/CameraAspect/CameraFrame/EnableCamera" to="." method="_on_enable_camera_pressed"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/CapturePane/Buttons/Shutter" to="." method="_on_shutter_pressed"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/CapturePane/Buttons/UseDefault" to="." method="_on_use_default_pressed"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/CapturePane/Buttons/ChoosePhoto" to="." method="_on_choose_photo_pressed"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/PreviewPane/JoinButton" to="." method="_on_join_pressed"]
+[connection signal="file_selected" from="PhotoDialog" to="." method="_on_photo_file_selected"]

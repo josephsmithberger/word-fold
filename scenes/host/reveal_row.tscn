@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://d2xqjdmngtx8o"]
+
+[ext_resource type="Script" uid="uid://cyyqy7js5h7n0" path="res://scripts/ui/reveal_row.gd" id="1_yyuis"]
+[ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="2_5mxtl"]
+[ext_resource type="Script" uid="uid://c0ijb48ovfvl2" path="res://scripts/ui/winner_crown.gd" id="3_t3ojs"]
+
+[node name="RevealRow" type="PanelContainer" unique_id=1176053076]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_yyuis")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=330925510]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=59781451]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="TopRow" type="HBoxContainer" parent="Margin/VBox" unique_id=107684244]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RankLabel" type="Label" parent="Margin/VBox/TopRow" unique_id=1994181411]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5mxtl")
+theme_override_font_sizes/font_size = 20
+
+[node name="Crown" type="Control" parent="Margin/VBox/TopRow" unique_id=1468925417]
+visible = false
+custom_minimum_size = Vector2(24, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("3_t3ojs")
+
+[node name="NameLabel" type="Label" parent="Margin/VBox/TopRow" unique_id=1748970471]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_5mxtl")
+theme_override_font_sizes/font_size = 23
+text = "Player"
+clip_text = true
+
+[node name="DeltaLabel" type="Label" parent="Margin/VBox/TopRow" unique_id=2039835961]
+visible = false
+modulate = Color(1, 0.8784314, 0.50980395, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5mxtl")
+theme_override_font_sizes/font_size = 18
+
+[node name="CountLabel" type="Label" parent="Margin/VBox/TopRow" unique_id=968079086]
+modulate = Color(0.82, 0.88, 1, 0.9)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5mxtl")
+theme_override_font_sizes/font_size = 17
+text = "0 words"
+
+[node name="ScoreLabel" type="Label" parent="Margin/VBox/TopRow" unique_id=1047463651]
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5mxtl")
+theme_override_font_sizes/font_size = 24
+text = "0 pts"
+horizontal_alignment = 2
+
+[node name="GrowthBar" type="ProgressBar" parent="Margin/VBox" unique_id=2072839587]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+show_percentage = false
+
+[node name="WordsLabel" type="Label" parent="Margin/VBox" unique_id=870881711]
+modulate = Color(0.86, 0.9, 0.98, 0.88)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5mxtl")
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3

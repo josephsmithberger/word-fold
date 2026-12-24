@@ -46,7 +46,7 @@ func _draw() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if disabled or event.device == InputEvent.DEVICE_ID_EMULATION:
+	if disabled:
 		return
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		if event.index != 0:

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btt788grtmu3x"]
 
 [ext_resource type="PackedScene" uid="uid://cqy3lu4we5nu8" path="res://assets/models/moonlit_hollow.glb" id="1_1n0jd"]
+[ext_resource type="Script" uid="uid://c12jdbyo1bmt2" path="res://scripts/ui/hollow_stage.gd" id="1_j1htp"]
 
 [sub_resource type="Gradient" id="Gradient_yyxyt"]
 offsets = PackedFloat32Array(0, 0.19, 0.41, 0.76, 1)
@@ -8,6 +9,8 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.98, 1, 1, 1, 0.52, 1, 1, 1, 0.1
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_1pbwl"]
 gradient = SubResource("Gradient_yyxyt")
+width = 32
+height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
@@ -39,6 +42,8 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.98, 1, 1, 1, 0.52, 1, 1, 1, 0.1
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wri32"]
 gradient = SubResource("Gradient_xp0du")
+width = 32
+height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
@@ -63,6 +68,8 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 1, 0.4, 1, 1, 1, 0.12
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ex2ut"]
 gradient = SubResource("Gradient_ey35k")
+width = 32
+height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
@@ -87,6 +94,8 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 1, 0.4, 1, 1, 1, 0.12
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ugdm2"]
 gradient = SubResource("Gradient_x8tqu")
+width = 32
+height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
@@ -119,6 +128,8 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 1, 0.45, 1, 1, 1, 0.1
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_0kual"]
 gradient = SubResource("Gradient_yusrp")
+width = 32
+height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
@@ -904,6 +915,19 @@ _data = {
 &"RESET": SubResource("Animation_vp712")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1htp"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_8t6tg"]
+material = SubResource("StandardMaterial3D_j1htp")
+size = Vector2(0.14, 0.08)
+
+[sub_resource type="Gradient" id="Gradient_w2iya"]
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1)
+colors = PackedColorArray(1, 0.8117647, 0.53333336, 1, 0.6, 0.94509804, 0.83137256, 1, 1, 0.67058825, 0.7647059, 1, 0.7137255, 0.7921569, 1, 1, 1, 0.8352941, 0.30980393, 1, 0.84705883, 0.7058824, 0.99607843, 1)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l0jgp"]
 sky_top_color = Color(0.0627451, 0.14901961, 0.3529412, 1)
 sky_horizon_color = Color(0.47058824, 0.5529412, 0.74509805, 1)
@@ -934,15 +958,33 @@ fog_sky_affect = 0.0
 fog_depth_begin = 29.0
 fog_depth_end = 49.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8t6tg"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.36, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_w2iya"]
+size = Vector2(0.95, 1.72)
+
 [node name="Hollow3D" type="Node3D" unique_id=1636848116]
+script = ExtResource("1_j1htp")
 
 [node name="Village" parent="." unique_id=524767952 instance=ExtResource("1_1n0jd")]
+
+[node name="Ground_Far" parent="Village" index="1" unique_id=1555380088]
+cast_shadow = 0
+
+[node name="Ridges" parent="Village" index="5" unique_id=557503487]
+cast_shadow = 0
+
+[node name="Sky" parent="Village" index="6" unique_id=1063168983]
+cast_shadow = 0
 
 [node name="Atmosphere" type="Node3D" parent="." unique_id=1357492979]
 
 [node name="Flurries" type="CPUParticles3D" parent="Atmosphere" unique_id=959941149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 10.2, -7)
-amount = 215
+amount = 140
 lifetime = 22.0
 preprocess = 22.0
 randomness = 0.32
@@ -963,7 +1005,7 @@ color_initial_ramp = SubResource("Gradient_2regw")
 
 [node name="Snowfall" type="CPUParticles3D" parent="Atmosphere" unique_id=2047502374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8.9, 3)
-amount = 125
+amount = 85
 lifetime = 16.0
 preprocess = 16.0
 randomness = 0.32
@@ -984,7 +1026,7 @@ color_initial_ramp = SubResource("Gradient_2regw")
 
 [node name="NearFlakes" type="CPUParticles3D" parent="Atmosphere" unique_id=1555772817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 7.4, 12)
-amount = 33
+amount = 24
 lifetime = 10.0
 preprocess = 10.0
 randomness = 0.32
@@ -1006,7 +1048,7 @@ color_initial_ramp = SubResource("Gradient_2regw")
 
 [node name="Chimney" type="CPUParticles3D" parent="Atmosphere" unique_id=962385717]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.115115, 5.39, -5.563294)
-amount = 27
+amount = 20
 lifetime = 5.6
 preprocess = 5.6
 randomness = 0.32
@@ -1256,6 +1298,26 @@ texture = SubResource("GradientTexture2D_0kual")
 libraries/ = SubResource("AnimationLibrary_5i0gc")
 autoplay = &"Embers"
 
+[node name="Confetti" type="CPUParticles3D" parent="Atmosphere" unique_id=1916434921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 11.5)
+emitting = false
+amount = 96
+lifetime = 3.4
+randomness = 0.45
+visibility_aabb = AABB(-8, -6, -4, 16, 10, 8)
+local_coords = true
+mesh = SubResource("QuadMesh_8t6tg")
+emission_shape = 3
+emission_box_extents = Vector3(4.5, 0.2, 1.5)
+direction = Vector3(0, -1, 0)
+spread = 35.0
+gravity = Vector3(0, -1.6, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.6
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+color_initial_ramp = SubResource("Gradient_w2iya")
+
 [node name="WinterCamera" type="Camera3D" parent="." unique_id=1117228070]
 transform = Transform3D(1, 0, 0, 0, 0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 4.8, 26)
 current = true
@@ -1275,6 +1337,7 @@ shadow_bias = 0.052
 shadow_normal_bias = 1.3
 shadow_opacity = 0.59
 shadow_blur = 2.0
+directional_shadow_mode = 0
 directional_shadow_max_distance = 45.0
 sky_mode = 1
 
@@ -1335,5 +1398,27 @@ light_energy = 1.6459
 light_size = 0.21
 omni_range = 4.21972
 omni_attenuation = 1.48
+
+[node name="DoorInterior" type="MeshInstance3D" parent="." unique_id=965881261]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2.99, 1.92, -4.64)
+material_override = SubResource("StandardMaterial3D_8t6tg")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_w2iya")
+
+[node name="StageFill" type="OmniLight3D" parent="." unique_id=1921205557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 16.5)
+light_color = Color(0.95, 0.93, 1, 1)
+light_energy = 1.9
+omni_range = 14.0
+omni_attenuation = 1.2
+
+[node name="Players" type="Node3D" parent="." unique_id=1002478652]
+
+[node name="WinnerSpot" type="OmniLight3D" parent="." unique_id=310968558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 11.75)
+light_color = Color(1, 0.87, 0.48, 1)
+light_energy = 0.0
+omni_range = 8.5
+omni_attenuation = 1.1
 
 [editable path="Village"]
