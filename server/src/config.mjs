@@ -41,6 +41,7 @@ export function loadConfig(overrides = {}) {
   const defaultAllowed = [
     'https://wordfold.josephsmithberger.com',
     'https://josephsmithberger.com',
+    'https://games.xogot.com',
     'http://localhost:8060',
     'http://127.0.0.1:8060',
   ];

@@ -46,7 +46,7 @@ services:
       DB_NAME: wordfold
       DB_USER: wordfold
       DB_PASSWORD_FILE: /run/secrets/wordfold_db_password
-      ALLOWED_ORIGINS: "https://wordfold.josephsmithberger.com,https://josephsmithberger.com"
+      ALLOWED_ORIGINS: "https://wordfold.josephsmithberger.com,https://josephsmithberger.com,https://games.xogot.com"
       ALLOW_ITCH_ORIGINS: "true"
       PUBLIC_CLIENT_URL: "https://wordfold.josephsmithberger.com"
     secrets:
