@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://p14wchqpr7l7"]
+
+[ext_resource type="Script" uid="uid://du807whp7skdm" path="res://scripts/ui/letter_tile.gd" id="1_rhs0l"]
+[ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="2_twwlc"]
+
+[node name="LetterTile" type="PanelContainer" unique_id=885535610]
+custom_minimum_size = Vector2(20, 20)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_rhs0l")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=7352709]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="LetterLabel" type="Label" parent="Margin" unique_id=167298383]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_twwlc")
+theme_override_font_sizes/font_size = 32
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1

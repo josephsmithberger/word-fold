@@ -1,0 +1,87 @@
+name: word-fold
+
+services:
+  db:
+    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+    container_name: word-fold-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wordfold
+      POSTGRES_USER: wordfold
+      POSTGRES_PASSWORD_FILE: /run/secrets/wordfold_db_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+    secrets:
+      - wordfold_db_password
+    volumes:
+      - wordfold-postgres-data:/var/lib/postgresql/data
+      - ./source/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wordfold -d wordfold"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+
+  api:
+    build:
+      context: ./source
+    image: word-fold-api:1
+    container_name: word-fold-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    user: "1000:1000"
+    environment:
+      PORT: "8080"
+      HOST: "0.0.0.0"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: wordfold
+      DB_USER: wordfold
+      DB_PASSWORD_FILE: /run/secrets/wordfold_db_password
+      ALLOWED_ORIGINS: "https://wordfold.josephsmithberger.com,https://josephsmithberger.com"
+      ALLOW_ITCH_ORIGINS: "true"
+      PUBLIC_CLIENT_URL: "https://wordfold.josephsmithberger.com"
+    secrets:
+      - wordfold_db_password
+    networks:
+      backend: {}
+      webump-edge:
+        aliases:
+          - word-fold
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+
+networks:
+  backend:
+    internal: true
+  webump-edge:
+    external: true
+    name: webump_edge
+
+volumes:
+  wordfold-postgres-data:
+
+secrets:
+  wordfold_db_password:
+    file: /etc/word-fold/secrets/db_password

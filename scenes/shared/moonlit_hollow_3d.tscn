@@ -1,0 +1,1339 @@
+[gd_scene format=3 uid="uid://btt788grtmu3x"]
+
+[ext_resource type="PackedScene" uid="uid://cqy3lu4we5nu8" path="res://assets/models/moonlit_hollow.glb" id="1_1n0jd"]
+
+[sub_resource type="Gradient" id="Gradient_yyxyt"]
+offsets = PackedFloat32Array(0, 0.19, 0.41, 0.76, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.98, 1, 1, 1, 0.52, 1, 1, 1, 0.11, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1pbwl"]
+gradient = SubResource("Gradient_yyxyt")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_824gj"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_1pbwl")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_b6itl"]
+material = SubResource("StandardMaterial3D_824gj")
+size = Vector2(0.108, 0.108)
+
+[sub_resource type="Gradient" id="Gradient_kusfy"]
+offsets = PackedFloat32Array(0, 0.08, 0.71, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_2regw"]
+colors = PackedColorArray(1, 1, 1, 0.42, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_xp0du"]
+offsets = PackedFloat32Array(0, 0.19, 0.41, 0.76, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.98, 1, 1, 1, 0.52, 1, 1, 1, 0.11, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wri32"]
+gradient = SubResource("Gradient_xp0du")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_me5wf"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_wri32")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_q1eox"]
+material = SubResource("StandardMaterial3D_me5wf")
+size = Vector2(0.165, 0.165)
+
+[sub_resource type="Gradient" id="Gradient_ey35k"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 1, 0.4, 1, 1, 1, 0.12, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ex2ut"]
+gradient = SubResource("Gradient_ey35k")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qtqhc"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_ex2ut")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_fypf5"]
+material = SubResource("StandardMaterial3D_qtqhc")
+size = Vector2(0.33, 0.33)
+
+[sub_resource type="Gradient" id="Gradient_x8tqu"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 1, 0.4, 1, 1, 1, 0.12, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ugdm2"]
+gradient = SubResource("Gradient_x8tqu")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hb3my"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_ugdm2")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_jp2y4"]
+material = SubResource("StandardMaterial3D_hb3my")
+size = Vector2(1.24, 1.24)
+
+[sub_resource type="Curve" id="Curve_0c5ac"]
+_data = [Vector2(0, 0.18), 0.0, 0.0, 0, 0, Vector2(0.4, 0.56), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_r8nyt"]
+offsets = PackedFloat32Array(0, 0.12, 0.38, 0.66, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.65, 1, 1, 1, 0.36, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_yusrp"]
+offsets = PackedFloat32Array(0, 0.12, 0.32, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.82, 1, 1, 1, 0.45, 1, 1, 1, 0.11, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0kual"]
+gradient = SubResource("Gradient_yusrp")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Animation" id="Animation_soj11"]
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lights/Lantern1:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.515, 1.135, 1.87, 2.63, 3.065, 3.804, 4.254, 5.013, 5.54, 6.289, 6.718, 7.467, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.073), Color(1, 0.85, 0.49, 0.143), Color(1, 0.85, 0.49, 0.145), Color(1, 0.85, 0.49, 0.224), Color(1, 0.85, 0.49, 0.201), Color(1, 0.85, 0.49, 0.154), Color(1, 0.85, 0.49, 0.084), Color(1, 0.85, 0.49, 0.073), Color(1, 0.85, 0.49, 0.092), Color(1, 0.85, 0.49, 0.147), Color(1, 0.85, 0.49, 0.16), Color(1, 0.85, 0.49, 0.246), Color(1, 0.85, 0.49, 0.227), Color(1, 0.85, 0.49, 0.073)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Lights/Lantern2:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.499, 1.224, 1.764, 2.627, 3.225, 3.655, 4.27, 4.773, 5.505, 6.178, 6.906, 7.376, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.192), Color(1, 0.85, 0.49, 0.246), Color(1, 0.85, 0.49, 0.121), Color(1, 0.85, 0.49, 0.118), Color(1, 0.85, 0.49, 0.098), Color(1, 0.85, 0.49, 0.244), Color(1, 0.85, 0.49, 0.211), Color(1, 0.85, 0.49, 0.119), Color(1, 0.85, 0.49, 0.063), Color(1, 0.85, 0.49, 0.15), Color(1, 0.85, 0.49, 0.184), Color(1, 0.85, 0.49, 0.079), Color(1, 0.85, 0.49, 0.141), Color(1, 0.85, 0.49, 0.192)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Lights/Lantern3:modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.781, 1.106, 1.969, 2.376, 3.109, 3.509, 4.18, 5.067, 5.662, 6.002, 6.638, 7.453, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.131), Color(1, 0.85, 0.49, 0.13), Color(1, 0.85, 0.49, 0.244), Color(1, 0.85, 0.49, 0.234), Color(1, 0.85, 0.49, 0.216), Color(1, 0.85, 0.49, 0.231), Color(1, 0.85, 0.49, 0.147), Color(1, 0.85, 0.49, 0.158), Color(1, 0.85, 0.49, 0.115), Color(1, 0.85, 0.49, 0.125), Color(1, 0.85, 0.49, 0.13), Color(1, 0.85, 0.49, 0.136), Color(1, 0.85, 0.49, 0.089), Color(1, 0.85, 0.49, 0.131)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Lights/Window1:modulate")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.706, 1.073, 1.926, 2.589, 2.906, 3.52, 4.146, 4.916, 5.381, 6.234, 6.603, 7.254, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.119), Color(1, 0.85, 0.49, 0.05), Color(1, 0.85, 0.49, 0.097), Color(1, 0.85, 0.49, 0.038), Color(1, 0.85, 0.49, 0.148), Color(1, 0.85, 0.49, 0.106), Color(1, 0.85, 0.49, 0.125), Color(1, 0.85, 0.49, 0.13), Color(1, 0.85, 0.49, 0.156), Color(1, 0.85, 0.49, 0.054), Color(1, 0.85, 0.49, 0.061), Color(1, 0.85, 0.49, 0.061), Color(1, 0.85, 0.49, 0.127), Color(1, 0.85, 0.49, 0.119)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Lights/Window2:modulate")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.475, 1.062, 1.697, 2.628, 3.097, 3.862, 4.316, 4.89, 5.695, 6.091, 6.683, 7.22, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.048), Color(1, 0.85, 0.49, 0.054), Color(1, 0.85, 0.49, 0.058), Color(1, 0.85, 0.49, 0.027), Color(1, 0.85, 0.49, 0.078), Color(1, 0.85, 0.49, 0.138), Color(1, 0.85, 0.49, 0.047), Color(1, 0.85, 0.49, 0.061), Color(1, 0.85, 0.49, 0.101), Color(1, 0.85, 0.49, 0.056), Color(1, 0.85, 0.49, 0.04), Color(1, 0.85, 0.49, 0.118), Color(1, 0.85, 0.49, 0.028), Color(1, 0.85, 0.49, 0.048)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Lights/Window3:modulate")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.561, 1.289, 1.731, 2.425, 3.023, 3.735, 4.271, 4.756, 5.46, 6.333, 6.792, 7.399, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.123), Color(1, 0.85, 0.49, 0.096), Color(1, 0.85, 0.49, 0.139), Color(1, 0.85, 0.49, 0.052), Color(1, 0.85, 0.49, 0.145), Color(1, 0.85, 0.49, 0.1), Color(1, 0.85, 0.49, 0.152), Color(1, 0.85, 0.49, 0.136), Color(1, 0.85, 0.49, 0.117), Color(1, 0.85, 0.49, 0.042), Color(1, 0.85, 0.49, 0.064), Color(1, 0.85, 0.49, 0.055), Color(1, 0.85, 0.49, 0.143), Color(1, 0.85, 0.49, 0.123)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Lights/Star1:modulate")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.538, 1.413, 1.864, 2.651, 3.203, 3.66, 4.463, 4.955, 5.355, 6.115, 6.673, 7.22, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.109), Color(1, 0.85, 0.49, 0.303), Color(1, 0.85, 0.49, 0.115), Color(1, 0.85, 0.49, 0.138), Color(1, 0.85, 0.49, 0.076), Color(1, 0.85, 0.49, 0.33), Color(1, 0.85, 0.49, 0.139), Color(1, 0.85, 0.49, 0.092), Color(1, 0.85, 0.49, 0.335), Color(1, 0.85, 0.49, 0.12), Color(1, 0.85, 0.49, 0.049), Color(1, 0.85, 0.49, 0.128), Color(1, 0.85, 0.49, 0.328), Color(1, 0.85, 0.49, 0.109)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lights/Star2:modulate")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.525, 1.077, 1.988, 2.47, 2.998, 3.704, 4.182, 4.808, 5.561, 6.018, 6.772, 7.442, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.044), Color(1, 0.85, 0.49, 0.333), Color(1, 0.85, 0.49, 0.134), Color(1, 0.85, 0.49, 0.376), Color(1, 0.85, 0.49, 0.138), Color(1, 0.85, 0.49, 0.292), Color(1, 0.85, 0.49, 0.094), Color(1, 0.85, 0.49, 0.064), Color(1, 0.85, 0.49, 0.325), Color(1, 0.85, 0.49, 0.127), Color(1, 0.85, 0.49, 0.357), Color(1, 0.85, 0.49, 0.344), Color(1, 0.85, 0.49, 0.117), Color(1, 0.85, 0.49, 0.044)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Lights/Festoon1:modulate")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.496, 1.045, 1.873, 2.407, 3.111, 3.739, 4.222, 4.899, 5.344, 6.037, 6.783, 7.367, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.509), Color(1, 0.85, 0.49, 0.136), Color(1, 0.85, 0.49, 0.332), Color(1, 0.85, 0.49, 0.071), Color(1, 0.85, 0.49, 0.057), Color(1, 0.85, 0.49, 0.088), Color(1, 0.85, 0.49, 0.43), Color(1, 0.85, 0.49, 0.316), Color(1, 0.85, 0.49, 0.064), Color(1, 0.85, 0.49, 0.097), Color(1, 0.85, 0.49, 0.049), Color(1, 0.85, 0.49, 0.047), Color(1, 0.85, 0.49, 0.312), Color(1, 0.85, 0.49, 0.509)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Lights/Festoon2:modulate")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.766, 1.247, 1.774, 2.381, 2.943, 3.769, 4.407, 4.971, 5.718, 6.108, 6.596, 7.558, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.439), Color(1, 0.85, 0.49, 0.065), Color(1, 0.85, 0.49, 0.126), Color(1, 0.85, 0.49, 0.043), Color(1, 0.85, 0.49, 0.134), Color(1, 0.85, 0.49, 0.105), Color(1, 0.85, 0.49, 0.378), Color(1, 0.85, 0.49, 0.064), Color(1, 0.85, 0.49, 0.043), Color(1, 0.85, 0.49, 0.04), Color(1, 0.85, 0.49, 0.398), Color(1, 0.85, 0.49, 0.043), Color(1, 0.85, 0.49, 0.417), Color(1, 0.85, 0.49, 0.439)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Lights/Festoon3:modulate")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.804, 1.321, 1.874, 2.42, 3.272, 3.563, 4.454, 4.781, 5.663, 6.067, 6.883, 7.368, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.131), Color(1, 0.85, 0.49, 0.108), Color(1, 0.85, 0.49, 0.096), Color(1, 0.85, 0.49, 0.086), Color(1, 0.85, 0.49, 0.07), Color(1, 0.85, 0.49, 0.091), Color(1, 0.85, 0.49, 0.441), Color(1, 0.85, 0.49, 0.402), Color(1, 0.85, 0.49, 0.381), Color(1, 0.85, 0.49, 0.111), Color(1, 0.85, 0.49, 0.377), Color(1, 0.85, 0.49, 0.499), Color(1, 0.85, 0.49, 0.047), Color(1, 0.85, 0.49, 0.131)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Lights/Festoon4:modulate")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.65, 1.104, 1.905, 2.491, 2.911, 3.615, 4.143, 4.915, 5.58, 5.975, 6.808, 7.296, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.039), Color(1, 0.85, 0.49, 0.105), Color(1, 0.85, 0.49, 0.426), Color(1, 0.85, 0.49, 0.327), Color(1, 0.85, 0.49, 0.415), Color(1, 0.85, 0.49, 0.073), Color(1, 0.85, 0.49, 0.044), Color(1, 0.85, 0.49, 0.411), Color(1, 0.85, 0.49, 0.096), Color(1, 0.85, 0.49, 0.031), Color(1, 0.85, 0.49, 0.363), Color(1, 0.85, 0.49, 0.099), Color(1, 0.85, 0.49, 0.311), Color(1, 0.85, 0.49, 0.039)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Lights/Festoon5:modulate")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.729, 1.191, 1.993, 2.612, 2.994, 3.785, 4.217, 4.82, 5.67, 6.154, 6.941, 7.447, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.074), Color(1, 0.85, 0.49, 0.495), Color(1, 0.85, 0.49, 0.104), Color(1, 0.85, 0.49, 0.315), Color(1, 0.85, 0.49, 0.073), Color(1, 0.85, 0.49, 0.339), Color(1, 0.85, 0.49, 0.088), Color(1, 0.85, 0.49, 0.051), Color(1, 0.85, 0.49, 0.053), Color(1, 0.85, 0.49, 0.071), Color(1, 0.85, 0.49, 0.037), Color(1, 0.85, 0.49, 0.037), Color(1, 0.85, 0.49, 0.089), Color(1, 0.85, 0.49, 0.074)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Lights/Festoon6:modulate")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.73, 1.111, 1.677, 2.269, 3.165, 3.668, 4.165, 4.825, 5.604, 6.209, 6.942, 7.348, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.057), Color(1, 0.85, 0.49, 0.087), Color(1, 0.85, 0.49, 0.109), Color(1, 0.85, 0.49, 0.117), Color(1, 0.85, 0.49, 0.1), Color(1, 0.85, 0.49, 0.054), Color(1, 0.85, 0.49, 0.069), Color(1, 0.85, 0.49, 0.463), Color(1, 0.85, 0.49, 0.509), Color(1, 0.85, 0.49, 0.093), Color(1, 0.85, 0.49, 0.048), Color(1, 0.85, 0.49, 0.109), Color(1, 0.85, 0.49, 0.042), Color(1, 0.85, 0.49, 0.057)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Lights/Festoon7:modulate")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.744, 1.383, 2.024, 2.58, 3.055, 3.802, 4.205, 4.943, 5.678, 6.219, 6.941, 7.448, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.477), Color(1, 0.85, 0.49, 0.36), Color(1, 0.85, 0.49, 0.062), Color(1, 0.85, 0.49, 0.473), Color(1, 0.85, 0.49, 0.047), Color(1, 0.85, 0.49, 0.132), Color(1, 0.85, 0.49, 0.063), Color(1, 0.85, 0.49, 0.101), Color(1, 0.85, 0.49, 0.093), Color(1, 0.85, 0.49, 0.066), Color(1, 0.85, 0.49, 0.121), Color(1, 0.85, 0.49, 0.058), Color(1, 0.85, 0.49, 0.038), Color(1, 0.85, 0.49, 0.477)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Lights/Festoon8:modulate")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.565, 1.181, 1.92, 2.431, 3.139, 3.508, 4.314, 4.788, 5.454, 6.241, 6.896, 7.442, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.466), Color(1, 0.85, 0.49, 0.082), Color(1, 0.85, 0.49, 0.358), Color(1, 0.85, 0.49, 0.05), Color(1, 0.85, 0.49, 0.076), Color(1, 0.85, 0.49, 0.36), Color(1, 0.85, 0.49, 0.459), Color(1, 0.85, 0.49, 0.055), Color(1, 0.85, 0.49, 0.055), Color(1, 0.85, 0.49, 0.084), Color(1, 0.85, 0.49, 0.338), Color(1, 0.85, 0.49, 0.501), Color(1, 0.85, 0.49, 0.34), Color(1, 0.85, 0.49, 0.466)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Lights/Festoon9:modulate")
+tracks/16/interp = 2
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.549, 1.27, 1.933, 2.332, 3.271, 3.692, 4.417, 4.742, 5.698, 6.345, 6.732, 7.3, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.112), Color(1, 0.85, 0.49, 0.103), Color(1, 0.85, 0.49, 0.108), Color(1, 0.85, 0.49, 0.044), Color(1, 0.85, 0.49, 0.082), Color(1, 0.85, 0.49, 0.363), Color(1, 0.85, 0.49, 0.138), Color(1, 0.85, 0.49, 0.314), Color(1, 0.85, 0.49, 0.068), Color(1, 0.85, 0.49, 0.07), Color(1, 0.85, 0.49, 0.454), Color(1, 0.85, 0.49, 0.058), Color(1, 0.85, 0.49, 0.409), Color(1, 0.85, 0.49, 0.112)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Lights/West1:modulate")
+tracks/17/interp = 2
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.677, 1.135, 1.682, 2.431, 3.239, 3.832, 4.329, 4.805, 5.506, 6.271, 6.809, 7.278, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.091), Color(1, 0.85, 0.49, 0.414), Color(1, 0.85, 0.49, 0.365), Color(1, 0.85, 0.49, 0.133), Color(1, 0.85, 0.49, 0.118), Color(1, 0.85, 0.49, 0.425), Color(1, 0.85, 0.49, 0.135), Color(1, 0.85, 0.49, 0.44), Color(1, 0.85, 0.49, 0.106), Color(1, 0.85, 0.49, 0.107), Color(1, 0.85, 0.49, 0.335), Color(1, 0.85, 0.49, 0.063), Color(1, 0.85, 0.49, 0.062), Color(1, 0.85, 0.49, 0.091)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Lights/West2:modulate")
+tracks/18/interp = 2
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.516, 1.112, 1.92, 2.577, 3.184, 3.607, 4.458, 4.843, 5.365, 5.995, 6.654, 7.339, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12), Color(1, 0.85, 0.49, 0.111), Color(1, 0.85, 0.49, 0.124), Color(1, 0.85, 0.49, 0.117), Color(1, 0.85, 0.49, 0.048), Color(1, 0.85, 0.49, 0.117), Color(1, 0.85, 0.49, 0.093), Color(1, 0.85, 0.49, 0.085), Color(1, 0.85, 0.49, 0.072), Color(1, 0.85, 0.49, 0.09), Color(1, 0.85, 0.49, 0.352), Color(1, 0.85, 0.49, 0.112), Color(1, 0.85, 0.49, 0.028), Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Lights/West3:modulate")
+tracks/19/interp = 2
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.489, 1.361, 1.792, 2.532, 3.219, 3.651, 4.504, 4.805, 5.532, 6.014, 6.603, 7.46, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.03), Color(1, 0.85, 0.49, 0.053), Color(1, 0.85, 0.49, 0.029), Color(1, 0.85, 0.49, 0.461), Color(1, 0.85, 0.49, 0.041), Color(1, 0.85, 0.49, 0.307), Color(1, 0.85, 0.49, 0.432), Color(1, 0.85, 0.49, 0.116), Color(1, 0.85, 0.49, 0.327), Color(1, 0.85, 0.49, 0.421), Color(1, 0.85, 0.49, 0.101), Color(1, 0.85, 0.49, 0.073), Color(1, 0.85, 0.49, 0.028), Color(1, 0.85, 0.49, 0.03)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Lights/West4:modulate")
+tracks/20/interp = 2
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.489, 1.102, 1.681, 2.317, 2.99, 3.726, 4.117, 5.095, 5.615, 6.27, 6.778, 7.274, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.099), Color(1, 0.85, 0.49, 0.022), Color(1, 0.85, 0.49, 0.07), Color(1, 0.85, 0.49, 0.114), Color(1, 0.85, 0.49, 0.134), Color(1, 0.85, 0.49, 0.114), Color(1, 0.85, 0.49, 0.413), Color(1, 0.85, 0.49, 0.312), Color(1, 0.85, 0.49, 0.105), Color(1, 0.85, 0.49, 0.368), Color(1, 0.85, 0.49, 0.09), Color(1, 0.85, 0.49, 0.374), Color(1, 0.85, 0.49, 0.354), Color(1, 0.85, 0.49, 0.099)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Lights/West5:modulate")
+tracks/21/interp = 2
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.444, 1.15, 1.993, 2.272, 2.961, 3.792, 4.204, 5.045, 5.381, 6.113, 6.762, 7.535, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.074), Color(1, 0.85, 0.49, 0.041), Color(1, 0.85, 0.49, 0.468), Color(1, 0.85, 0.49, 0.102), Color(1, 0.85, 0.49, 0.06), Color(1, 0.85, 0.49, 0.02), Color(1, 0.85, 0.49, 0.41), Color(1, 0.85, 0.49, 0.414), Color(1, 0.85, 0.49, 0.12), Color(1, 0.85, 0.49, 0.31), Color(1, 0.85, 0.49, 0.095), Color(1, 0.85, 0.49, 0.298), Color(1, 0.85, 0.49, 0.133), Color(1, 0.85, 0.49, 0.074)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Lights/West6:modulate")
+tracks/22/interp = 2
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.805, 1.219, 1.861, 2.463, 3.27, 3.501, 4.345, 4.85, 5.524, 5.971, 6.887, 7.449, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.055), Color(1, 0.85, 0.49, 0.335), Color(1, 0.85, 0.49, 0.404), Color(1, 0.85, 0.49, 0.351), Color(1, 0.85, 0.49, 0.037), Color(1, 0.85, 0.49, 0.392), Color(1, 0.85, 0.49, 0.457), Color(1, 0.85, 0.49, 0.397), Color(1, 0.85, 0.49, 0.109), Color(1, 0.85, 0.49, 0.441), Color(1, 0.85, 0.49, 0.118), Color(1, 0.85, 0.49, 0.073), Color(1, 0.85, 0.49, 0.101), Color(1, 0.85, 0.49, 0.055)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Lights/West7:modulate")
+tracks/23/interp = 2
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.43, 1.267, 1.946, 2.545, 3.192, 3.739, 4.467, 4.872, 5.456, 6.004, 6.586, 7.275, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.085), Color(1, 0.85, 0.49, 0.429), Color(1, 0.85, 0.49, 0.06), Color(1, 0.85, 0.49, 0.401), Color(1, 0.85, 0.49, 0.091), Color(1, 0.85, 0.49, 0.45), Color(1, 0.85, 0.49, 0.386), Color(1, 0.85, 0.49, 0.116), Color(1, 0.85, 0.49, 0.389), Color(1, 0.85, 0.49, 0.034), Color(1, 0.85, 0.49, 0.058), Color(1, 0.85, 0.49, 0.034), Color(1, 0.85, 0.49, 0.116), Color(1, 0.85, 0.49, 0.085)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Lights/East1:modulate")
+tracks/24/interp = 2
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.699, 1.106, 1.858, 2.473, 2.907, 3.692, 4.218, 4.916, 5.641, 5.986, 6.591, 7.486, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.037), Color(1, 0.85, 0.49, 0.39), Color(1, 0.85, 0.49, 0.027), Color(1, 0.85, 0.49, 0.117), Color(1, 0.85, 0.49, 0.117), Color(1, 0.85, 0.49, 0.047), Color(1, 0.85, 0.49, 0.034), Color(1, 0.85, 0.49, 0.378), Color(1, 0.85, 0.49, 0.313), Color(1, 0.85, 0.49, 0.091), Color(1, 0.85, 0.49, 0.106), Color(1, 0.85, 0.49, 0.089), Color(1, 0.85, 0.49, 0.134), Color(1, 0.85, 0.49, 0.037)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Lights/East2:modulate")
+tracks/25/interp = 2
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.499, 1.212, 1.769, 2.45, 3.166, 3.545, 4.495, 4.871, 5.399, 6.146, 6.594, 7.217, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.055), Color(1, 0.85, 0.49, 0.128), Color(1, 0.85, 0.49, 0.119), Color(1, 0.85, 0.49, 0.041), Color(1, 0.85, 0.49, 0.366), Color(1, 0.85, 0.49, 0.023), Color(1, 0.85, 0.49, 0.1), Color(1, 0.85, 0.49, 0.084), Color(1, 0.85, 0.49, 0.42), Color(1, 0.85, 0.49, 0.322), Color(1, 0.85, 0.49, 0.014), Color(1, 0.85, 0.49, 0.316), Color(1, 0.85, 0.49, 0.099), Color(1, 0.85, 0.49, 0.055)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Lights/East3:modulate")
+tracks/26/interp = 2
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.568, 1.268, 1.912, 2.315, 3.203, 3.869, 4.234, 4.919, 5.686, 6.164, 6.887, 7.341, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.302), Color(1, 0.85, 0.49, 0.085), Color(1, 0.85, 0.49, 0.293), Color(1, 0.85, 0.49, 0.095), Color(1, 0.85, 0.49, 0.296), Color(1, 0.85, 0.49, 0.096), Color(1, 0.85, 0.49, 0.398), Color(1, 0.85, 0.49, 0.295), Color(1, 0.85, 0.49, 0.074), Color(1, 0.85, 0.49, 0.056), Color(1, 0.85, 0.49, 0.101), Color(1, 0.85, 0.49, 0.068), Color(1, 0.85, 0.49, 0.449), Color(1, 0.85, 0.49, 0.302)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Lights/East4:modulate")
+tracks/27/interp = 2
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.666, 1.397, 1.866, 2.586, 2.996, 3.68, 4.492, 4.767, 5.377, 6.157, 6.884, 7.21, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.344), Color(1, 0.85, 0.49, 0.376), Color(1, 0.85, 0.49, 0.044), Color(1, 0.85, 0.49, 0.063), Color(1, 0.85, 0.49, 0.037), Color(1, 0.85, 0.49, 0.128), Color(1, 0.85, 0.49, 0.292), Color(1, 0.85, 0.49, 0.388), Color(1, 0.85, 0.49, 0.309), Color(1, 0.85, 0.49, 0.347), Color(1, 0.85, 0.49, 0.05), Color(1, 0.85, 0.49, 0.447), Color(1, 0.85, 0.49, 0.075), Color(1, 0.85, 0.49, 0.344)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Lights/East5:modulate")
+tracks/28/interp = 2
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.705, 1.255, 2.002, 2.286, 3.227, 3.811, 4.398, 5.055, 5.43, 6.315, 6.674, 7.328, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12), Color(1, 0.85, 0.49, 0.085), Color(1, 0.85, 0.49, 0.477), Color(1, 0.85, 0.49, 0.086), Color(1, 0.85, 0.49, 0.048), Color(1, 0.85, 0.49, 0.079), Color(1, 0.85, 0.49, 0.432), Color(1, 0.85, 0.49, 0.413), Color(1, 0.85, 0.49, 0.022), Color(1, 0.85, 0.49, 0.402), Color(1, 0.85, 0.49, 0.073), Color(1, 0.85, 0.49, 0.109), Color(1, 0.85, 0.49, 0.436), Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Lights/East6:modulate")
+tracks/29/interp = 2
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.532, 1.403, 1.717, 2.53, 3.228, 3.685, 4.244, 5.108, 5.726, 6.327, 6.951, 7.466, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.063), Color(1, 0.85, 0.49, 0.318), Color(1, 0.85, 0.49, 0.128), Color(1, 0.85, 0.49, 0.012), Color(1, 0.85, 0.49, 0.089), Color(1, 0.85, 0.49, 0.372), Color(1, 0.85, 0.49, 0.421), Color(1, 0.85, 0.49, 0.105), Color(1, 0.85, 0.49, 0.417), Color(1, 0.85, 0.49, 0.139), Color(1, 0.85, 0.49, 0.03), Color(1, 0.85, 0.49, 0.047), Color(1, 0.85, 0.49, 0.443), Color(1, 0.85, 0.49, 0.063)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Lights/East7:modulate")
+tracks/30/interp = 2
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.716, 1.133, 1.67, 2.312, 3.064, 3.641, 4.392, 4.86, 5.663, 6.349, 6.681, 7.542, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.075), Color(1, 0.85, 0.49, 0.416), Color(1, 0.85, 0.49, 0.45), Color(1, 0.85, 0.49, 0.076), Color(1, 0.85, 0.49, 0.089), Color(1, 0.85, 0.49, 0.44), Color(1, 0.85, 0.49, 0.066), Color(1, 0.85, 0.49, 0.011), Color(1, 0.85, 0.49, 0.085), Color(1, 0.85, 0.49, 0.084), Color(1, 0.85, 0.49, 0.049), Color(1, 0.85, 0.49, 0.06), Color(1, 0.85, 0.49, 0.357), Color(1, 0.85, 0.49, 0.075)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Lights/East8:modulate")
+tracks/31/interp = 2
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.492, 1.158, 1.797, 2.509, 3.064, 3.862, 4.499, 4.732, 5.565, 5.997, 6.787, 7.39, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.138), Color(1, 0.85, 0.49, 0.088), Color(1, 0.85, 0.49, 0.072), Color(1, 0.85, 0.49, 0.031), Color(1, 0.85, 0.49, 0.021), Color(1, 0.85, 0.49, 0.022), Color(1, 0.85, 0.49, 0.019), Color(1, 0.85, 0.49, 0.407), Color(1, 0.85, 0.49, 0.063), Color(1, 0.85, 0.49, 0.365), Color(1, 0.85, 0.49, 0.068), Color(1, 0.85, 0.49, 0.082), Color(1, 0.85, 0.49, 0.094), Color(1, 0.85, 0.49, 0.138)]
+}
+
+[sub_resource type="Animation" id="Animation_vp712"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lights/Lantern1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Lights/Lantern2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Lights/Lantern3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Lights/Window1:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Lights/Window2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Lights/Window3:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Lights/Star1:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lights/Star2:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Lights/Festoon1:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Lights/Festoon2:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Lights/Festoon3:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Lights/Festoon4:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Lights/Festoon5:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Lights/Festoon6:modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Lights/Festoon7:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Lights/Festoon8:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Lights/Festoon9:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Lights/West1:modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Lights/West2:modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Lights/West3:modulate")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Lights/West4:modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Lights/West5:modulate")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Lights/West6:modulate")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Lights/West7:modulate")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Lights/East1:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Lights/East2:modulate")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Lights/East3:modulate")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Lights/East4:modulate")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Lights/East5:modulate")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Lights/East6:modulate")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Lights/East7:modulate")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Lights/East8:modulate")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.85, 0.49, 0.12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5i0gc"]
+_data = {
+&"Embers": SubResource("Animation_soj11"),
+&"RESET": SubResource("Animation_vp712")
+}
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l0jgp"]
+sky_top_color = Color(0.0627451, 0.14901961, 0.3529412, 1)
+sky_horizon_color = Color(0.47058824, 0.5529412, 0.74509805, 1)
+sky_curve = 0.031
+ground_bottom_color = Color(0.32156864, 0.4, 0.5803922, 1)
+ground_horizon_color = Color(0.47058824, 0.5529412, 0.74509805, 1)
+
+[sub_resource type="Sky" id="Sky_sn45c"]
+sky_material = SubResource("ProceduralSkyMaterial_l0jgp")
+
+[sub_resource type="Environment" id="Environment_rp6jo"]
+background_mode = 2
+sky = SubResource("Sky_sn45c")
+ambient_light_source = 2
+ambient_light_color = Color(0.52156866, 0.5803922, 0.827451, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.408
+glow_enabled = true
+glow_intensity = 0.69
+glow_strength = 0.93
+glow_blend_mode = 0
+glow_hdr_threshold = 1.18
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.3254902, 0.40784314, 0.6, 1)
+fog_density = 0.69
+fog_sky_affect = 0.0
+fog_depth_begin = 29.0
+fog_depth_end = 49.0
+
+[node name="Hollow3D" type="Node3D" unique_id=1636848116]
+
+[node name="Village" parent="." unique_id=524767952 instance=ExtResource("1_1n0jd")]
+
+[node name="Atmosphere" type="Node3D" parent="." unique_id=1357492979]
+
+[node name="Flurries" type="CPUParticles3D" parent="Atmosphere" unique_id=959941149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 10.2, -7)
+amount = 215
+lifetime = 22.0
+preprocess = 22.0
+randomness = 0.32
+visibility_aabb = AABB(-22, -22, -14, 44, 25, 28)
+local_coords = true
+mesh = SubResource("QuadMesh_b6itl")
+emission_shape = 3
+emission_box_extents = Vector3(17, 0.1, 6)
+direction = Vector3(0.14, -1, 0)
+spread = 13.0
+gravity = Vector3(0.002, -0.004, 0)
+initial_velocity_min = 0.61
+initial_velocity_max = 0.7564
+scale_amount_min = 0.45
+color = Color(0.93, 0.97, 1, 0.69)
+color_ramp = SubResource("Gradient_kusfy")
+color_initial_ramp = SubResource("Gradient_2regw")
+
+[node name="Snowfall" type="CPUParticles3D" parent="Atmosphere" unique_id=2047502374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8.9, 3)
+amount = 125
+lifetime = 16.0
+preprocess = 16.0
+randomness = 0.32
+visibility_aabb = AABB(-22, -22, -14, 44, 25, 28)
+local_coords = true
+mesh = SubResource("QuadMesh_q1eox")
+emission_shape = 3
+emission_box_extents = Vector3(13.5, 0.1, 4)
+direction = Vector3(0.2, -1, 0)
+spread = 14.0
+gravity = Vector3(0.002, -0.004, 0)
+initial_velocity_min = 0.86
+initial_velocity_max = 1.0664
+scale_amount_min = 0.45
+color = Color(0.93, 0.97, 1, 0.8)
+color_ramp = SubResource("Gradient_kusfy")
+color_initial_ramp = SubResource("Gradient_2regw")
+
+[node name="NearFlakes" type="CPUParticles3D" parent="Atmosphere" unique_id=1555772817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 7.4, 12)
+amount = 33
+lifetime = 10.0
+preprocess = 10.0
+randomness = 0.32
+visibility_aabb = AABB(-22, -22, -14, 44, 25, 28)
+local_coords = true
+mesh = SubResource("QuadMesh_fypf5")
+emission_shape = 3
+emission_box_extents = Vector3(8.6, 0.1, 3.2)
+direction = Vector3(0.23, -1, 0)
+spread = 12.0
+gravity = Vector3(0.002, -0.004, 0)
+initial_velocity_min = 1.38
+initial_velocity_max = 1.7112
+scale_amount_min = 0.29
+scale_amount_max = 0.474
+color = Color(0.93, 0.97, 1, 0.7)
+color_ramp = SubResource("Gradient_kusfy")
+color_initial_ramp = SubResource("Gradient_2regw")
+
+[node name="Chimney" type="CPUParticles3D" parent="Atmosphere" unique_id=962385717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.115115, 5.39, -5.563294)
+amount = 27
+lifetime = 5.6
+preprocess = 5.6
+randomness = 0.32
+visibility_aabb = AABB(-1, -1, -1, 5, 5, 2)
+local_coords = true
+mesh = SubResource("QuadMesh_jp2y4")
+emission_shape = 3
+emission_box_extents = Vector3(0.052, 0.015, 0.024)
+direction = Vector3(0.13, 1, 0)
+spread = 9.0
+gravity = Vector3(0.135, -0.075, 0)
+initial_velocity_min = 0.49
+initial_velocity_max = 0.62
+scale_amount_min = 0.79
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_0c5ac")
+color = Color(0.79, 0.86, 0.94, 0.08)
+color_ramp = SubResource("Gradient_r8nyt")
+
+[node name="Lights" type="Node3D" parent="Atmosphere" unique_id=1478042310]
+
+[node name="Lantern1" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1900428014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.444, 1.8556587, 6.3199997)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.0246875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Lantern2" type="Sprite3D" parent="Atmosphere/Lights" unique_id=372800056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2.4747028, 4.1628)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.023946876
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Lantern3" type="Sprite3D" parent="Atmosphere/Lights" unique_id=2055673454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7360001, 1.4278458, -0.34080005)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.020490626
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Window1" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1539939181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1188865, 1.98, -5.1338773)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.0303125
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Window2" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1003336540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.617128, 2.01, -3.5287046)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.0303125
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Window3" type="Sprite3D" parent="Atmosphere/Lights" unique_id=320696440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.665, 3.74, -4.079571)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.0303125
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Star1" type="Sprite3D" parent="Atmosphere/Lights" unique_id=625699853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.08, 5.920121, 2.8)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.02265625
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Star2" type="Sprite3D" parent="Atmosphere/Lights" unique_id=893597963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.24, 4.4414377, 0.4)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.02265625
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon1" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1857361579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.88, 2.873663, 1.3483335)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon2" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1756027640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 2.8591084, 1.5725001)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon3" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1225487036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.52, 2.8767767, 1.796667)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon4" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1586699909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8399997, 2.9266672, 2.0208333)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon5" type="Sprite3D" parent="Atmosphere/Lights" unique_id=600798253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.16, 3.0087795, 2.245)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon6" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1366566091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4799995, 3.1231146, 2.4691665)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon7" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1122971607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 3.2696714, 2.6933334)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon8" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1043343942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.12, 3.44845, 2.9174998)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Festoon9" type="Sprite3D" parent="Atmosphere/Lights" unique_id=317686235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4399996, 3.6594515, 3.1416667)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00875
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="West1" type="Sprite3D" parent="Atmosphere/Lights" unique_id=552726792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.908571, 1.7158887, 0.84716797)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="West2" type="Sprite3D" parent="Atmosphere/Lights" unique_id=175045470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.532372, 1.8283691, 1.619242)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="West3" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1815753234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.661051, 2.928164, 1.6236446)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="West4" type="Sprite3D" parent="Atmosphere/Lights" unique_id=136877855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.365561, 3.8409107, 0.75337994)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="West5" type="Sprite3D" parent="Atmosphere/Lights" unique_id=10370006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5144386, 3.9328916, 0.75337994)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="West6" type="Sprite3D" parent="Atmosphere/Lights" unique_id=131764039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.781701, 4.8452954, 0.68701977)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="West7" type="Sprite3D" parent="Atmosphere/Lights" unique_id=429268777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.042068, 5.6234713, 0.599746)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="East1" type="Sprite3D" parent="Atmosphere/Lights" unique_id=599439267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7939625, 1.3187245, 3.167859)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="East2" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1078490151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.874815, 1.4194956, 3.843969)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="East3" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1288530874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.226044, 2.2120888, 3.466554)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="East4" type="Sprite3D" parent="Atmosphere/Lights" unique_id=1244906212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.127532, 2.2120888, 3.1312704)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="East5" type="Sprite3D" parent="Atmosphere/Lights" unique_id=711428529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7442718, 3.2003279, 3.5605197)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="East6" type="Sprite3D" parent="Atmosphere/Lights" unique_id=930082442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.681066, 3.9794254, 3.250247)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="East7" type="Sprite3D" parent="Atmosphere/Lights" unique_id=276824275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.656476, 4.1223574, 3.0276163)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="East8" type="Sprite3D" parent="Atmosphere/Lights" unique_id=221284796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.428472, 4.8195243, 2.95119)
+modulate = Color(1, 0.85, 0.49, 0.12)
+pixel_size = 0.00734375
+billboard = 1
+texture = SubResource("GradientTexture2D_0kual")
+
+[node name="Twilight" type="AnimationPlayer" parent="Atmosphere" unique_id=1823151831]
+libraries/ = SubResource("AnimationLibrary_5i0gc")
+autoplay = &"Embers"
+
+[node name="WinterCamera" type="Camera3D" parent="." unique_id=1117228070]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 4.8, 26)
+current = true
+fov = 26.922297
+size = 11.25
+far = 145.0
+
+[node name="BlueHour" type="WorldEnvironment" parent="." unique_id=330333522]
+environment = SubResource("Environment_rp6jo")
+
+[node name="Moonlight" type="DirectionalLight3D" parent="." unique_id=435882871]
+transform = Transform3D(0.42261824, -0.73321843, 0.5327144, 0, 0.5877853, 0.809017, -0.9063078, -0.34190536, 0.2484088, 7, 9, 5)
+light_color = Color(0.69411767, 0.8117647, 1, 1)
+light_energy = 0.46
+shadow_enabled = true
+shadow_bias = 0.052
+shadow_normal_bias = 1.3
+shadow_opacity = 0.59
+shadow_blur = 2.0
+directional_shadow_max_distance = 45.0
+sky_mode = 1
+
+[node name="Hearth" type="Node3D" parent="." unique_id=1158384541]
+
+[node name="Firelight1" type="OmniLight3D" parent="Hearth" unique_id=164368265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.361374, 1.98, -4.993877)
+light_color = Color(1, 0.6745098, 0.32156864, 1)
+light_energy = 0.9738
+light_size = 0.21
+omni_range = 3.1
+omni_attenuation = 1.48
+
+[node name="Firelight2" type="OmniLight3D" parent="Hearth" unique_id=316610657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.477128, 2.01, -3.286217)
+light_color = Color(1, 0.6745098, 0.32156864, 1)
+light_energy = 0.9738
+light_size = 0.21
+omni_range = 3.1
+omni_attenuation = 1.48
+
+[node name="Firelight3" type="OmniLight3D" parent="Hearth" unique_id=449735895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.525, 3.74, -3.837084)
+light_color = Color(1, 0.6745098, 0.32156864, 1)
+light_energy = 0.5037
+light_size = 0.21
+omni_range = 3.1
+omni_attenuation = 1.48
+
+[node name="Welcome" type="OmniLight3D" parent="Hearth" unique_id=1647826521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.538878, 2.56, -3.829071)
+light_color = Color(1, 0.6745098, 0.32156864, 1)
+light_energy = 0.8059
+light_size = 0.21
+omni_range = 3.472
+omni_attenuation = 1.48
+
+[node name="Pool1" type="OmniLight3D" parent="Hearth" unique_id=453497290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.444, 1.855659, 6.31)
+light_color = Color(1, 0.7176471, 0.32941177, 1)
+light_energy = 2.3892
+light_size = 0.21
+omni_range = 5.084
+omni_attenuation = 1.48
+
+[node name="Pool2" type="OmniLight3D" parent="Hearth" unique_id=932373144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 2.474703, 4.1531)
+light_color = Color(1, 0.7176471, 0.32941177, 1)
+light_energy = 2.248
+light_size = 0.21
+omni_range = 4.93148
+omni_attenuation = 1.48
+
+[node name="Pool3" type="OmniLight3D" parent="Hearth" unique_id=1947961392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.736, 1.427846, -0.3491)
+light_color = Color(1, 0.7176471, 0.32941177, 1)
+light_energy = 1.6459
+light_size = 0.21
+omni_range = 4.21972
+omni_attenuation = 1.48
+
+[editable path="Village"]

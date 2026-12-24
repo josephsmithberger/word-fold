@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="BoardConfig" format=3 uid="uid://bl6t6bxkmk0sf"]
+
+[ext_resource type="Script" uid="uid://wns3bt8420a" path="res://scripts/core/board_config.gd" id="1_60en2"]
+
+[resource]
+script = ExtResource("1_60en2")

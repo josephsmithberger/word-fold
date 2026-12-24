@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://ia5r888ba2ew"]
+
+[ext_resource type="Script" uid="uid://dfuls208wtgp2" path="res://scripts/ui/solo_game.gd" id="1_rxr5u"]
+[ext_resource type="Resource" uid="uid://bl6t6bxkmk0sf" path="res://data/resources/default_board_config.tres" id="2_fkjxq"]
+[ext_resource type="PackedScene" uid="uid://c4ahupbpkspwn" path="res://scenes/player/player_board.tscn" id="3_rxr5u"]
+[ext_resource type="Script" uid="uid://cmyyuae5rglsa" path="res://scripts/ui/safe_margin.gd" id="3_tg2lv"]
+[ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="4_78fgm"]
+
+[node name="SoloGame" type="Control" unique_id=1432877744]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rxr5u")
+config = ExtResource("2_fkjxq")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=752054259]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.17, 0.21, 0.32, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="." unique_id=1359648889]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_tg2lv")
+keep_near_board = true
+
+[node name="MainVBox" type="VBoxContainer" parent="SafeMargin" unique_id=124371682]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin/MainVBox" unique_id=1806943524]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="TimerLabel" type="Label" parent="SafeMargin/MainVBox/TopBar" unique_id=1548135050]
+modulate = Color(1, 0.92, 0.74, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 32
+text = "1:30"
+
+[node name="ScoreLabel" type="Label" parent="SafeMargin/MainVBox/TopBar" unique_id=1807720772]
+modulate = Color(0.65, 0.96, 0.88, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 24
+text = "0 pts"
+
+[node name="WordCountLabel" type="Label" parent="SafeMargin/MainVBox/TopBar" unique_id=462093758]
+modulate = Color(0.78, 0.85, 1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 24
+text = "0 words"
+
+[node name="Preview" type="Label" parent="SafeMargin/MainVBox/TopBar" unique_id=289294799]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 22
+text = "Player preview"
+horizontal_alignment = 1
+
+[node name="Menu" type="Button" parent="SafeMargin/MainVBox/TopBar" unique_id=704415489]
+custom_minimum_size = Vector2(88, 44)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 20
+text = "Menu"
+
+[node name="ContentBox" type="BoxContainer" parent="SafeMargin/MainVBox" unique_id=1755236912]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="BoardSection" type="VBoxContainer" parent="SafeMargin/MainVBox/ContentBox" unique_id=1873242637]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/separation = 8
+
+[node name="BoardAspect" type="AspectRatioContainer" parent="SafeMargin/MainVBox/ContentBox/BoardSection" unique_id=1373277509]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BoardFrame" parent="SafeMargin/MainVBox/ContentBox/BoardSection/BoardAspect" unique_id=72767606 instance=ExtResource("3_rxr5u")]
+layout_mode = 2
+
+[node name="WordBar" type="HBoxContainer" parent="SafeMargin/MainVBox" unique_id=618880691]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FeedbackLabel" type="Label" parent="SafeMargin/MainVBox/WordBar" unique_id=536241296]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="RoundOverOverlay" type="CenterContainer" parent="." unique_id=1093804966]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SummaryPanel" type="PanelContainer" parent="RoundOverOverlay" unique_id=36953750]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="RoundOverOverlay/SummaryPanel" unique_id=2092645130]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="RoundOverOverlay/SummaryPanel/Margin" unique_id=1514700811]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SummaryTitle" type="Label" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=454518623]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 40
+text = "Time's Up!"
+horizontal_alignment = 1
+
+[node name="SummaryStats" type="Label" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=2116897377]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="FoundScroll" type="ScrollContainer" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=313095829]
+custom_minimum_size = Vector2(330, 94)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Words" type="Label" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/FoundScroll" unique_id=558530456]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PlayAgainButton" type="Button" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=1756121232]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 24
+text = "Play Again"
+
+[node name="Options" type="HBoxContainer" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=552151805]
+layout_mode = 2
+alignment = 1
+
+[node name="SizeOption" type="OptionButton" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/Options" unique_id=1880751323]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 20
+selected = 0
+item_count = 4
+popup/item_0/text = "5x5"
+popup/item_0/id = 0
+popup/item_1/text = "6x6"
+popup/item_1/id = 1
+popup/item_2/text = "7x7"
+popup/item_2/id = 2
+popup/item_3/text = "8x8"
+popup/item_3/id = 3
+
+[node name="NoFoldCheck" type="CheckButton" parent="RoundOverOverlay/SummaryPanel/Margin/VBox/Options" unique_id=1714234728]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 20
+text = "No Fold"
+
+[node name="NewBoardButton" type="Button" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=815762899]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 20
+text = "Start New Board"
+
+[node name="Title" type="Button" parent="RoundOverOverlay/SummaryPanel/Margin/VBox" unique_id=1376293204]
+custom_minimum_size = Vector2(110, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_78fgm")
+theme_override_font_sizes/font_size = 20
+text = "Main Menu"
+
+[connection signal="pressed" from="SafeMargin/MainVBox/TopBar/Menu" to="." method="_on_menu_pressed"]
+[connection signal="preview_changed" from="SafeMargin/MainVBox/ContentBox/BoardSection/BoardAspect/BoardFrame" to="." method="_on_preview_changed"]
+[connection signal="word_submitted" from="SafeMargin/MainVBox/ContentBox/BoardSection/BoardAspect/BoardFrame" to="." method="_on_word_submitted"]
+[connection signal="pressed" from="RoundOverOverlay/SummaryPanel/Margin/VBox/PlayAgainButton" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="RoundOverOverlay/SummaryPanel/Margin/VBox/NewBoardButton" to="." method="_on_new_board_pressed"]
+[connection signal="pressed" from="RoundOverOverlay/SummaryPanel/Margin/VBox/Title" to="." method="_on_title_pressed"]

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://clpy6lehj7f1o"]
+
+[ext_resource type="Script" uid="uid://c2abtxrcbri6k" path="res://scripts/ui/host_player.gd" id="1_mbdk4"]
+[ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="2_py5di"]
+
+[node name="HostPlayer" type="PanelContainer" unique_id=1275294966]
+custom_minimum_size = Vector2(168, 108)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_mbdk4")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=259385667]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Stack" type="VBoxContainer" parent="Margin" unique_id=511611367]
+layout_mode = 2
+alignment = 1
+
+[node name="Name" type="Label" parent="Margin/Stack" unique_id=137218905]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_py5di")
+theme_override_font_sizes/font_size = 34
+text = "Pip"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="Margin/Stack" unique_id=1658509512]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_py5di")
+theme_override_font_sizes/font_size = 23
+text = "Ready"
+horizontal_alignment = 1
+
+[node name="Effects" type="Control" parent="." unique_id=1484000026]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Burst" type="Label" parent="Effects" unique_id=1574754540]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_outline_color = Color(0.08627451, 0.09411765, 0.15294118, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_py5di")
+theme_override_font_sizes/font_size = 38
+text = "+1"
+horizontal_alignment = 1

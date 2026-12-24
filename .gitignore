@@ -1,3 +1,14 @@
-# Godot 4+ specific ignores
+# Godot 4+
 .godot/
 /android/
+export_presets.cfg
+builds/
+
+# Node / Server
+server/node_modules/
+server/.env
+server/.env.local
+
+# OS / Editor
+.DS_Store
+*.tmp

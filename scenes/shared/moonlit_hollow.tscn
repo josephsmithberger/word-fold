@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d38g3xvnh74yx"]
+
+[ext_resource type="PackedScene" uid="uid://btt788grtmu3x" path="res://scenes/shared/moonlit_hollow_3d.tscn" id="1_gg8v3"]
+
+[node name="MoonlitHollow" type="ColorRect" unique_id=1305488315]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.047, 0.076, 0.14, 1)
+
+[node name="Frame" type="AspectRatioContainer" parent="." unique_id=1537044939]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+ratio = 1.7777778
+stretch_mode = 3
+
+[node name="View" type="SubViewportContainer" parent="Frame" unique_id=635083427]
+layout_mode = 2
+stretch = true
+
+[node name="Stage" type="SubViewport" parent="Frame/View" unique_id=2073883288]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Hollow3D" parent="Frame/View/Stage" unique_id=1636848116 instance=ExtResource("1_gg8v3")]

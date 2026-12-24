@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c4ahupbpkspwn"]
+
+[ext_resource type="Script" uid="uid://bpr1bd7ntgo7o" path="res://scripts/ui/player_board.gd" id="1_0jem6"]
+[ext_resource type="PackedScene" uid="uid://dfwa1ugp3g4rx" path="res://scenes/shared/fold_handle.tscn" id="1_ebldv"]
+[ext_resource type="PackedScene" uid="uid://srx43q6r5acf" path="res://scenes/shared/letter_board.tscn" id="2_jl21y"]
+
+[node name="BoardFrame" type="VBoxContainer" unique_id=72767606]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+script = ExtResource("1_0jem6")
+
+[node name="TopRow" type="HBoxContainer" parent="." unique_id=1042248224]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TLSpacer" type="Control" parent="TopRow" unique_id=2135412604]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="FoldTopHandle" parent="TopRow" unique_id=318438077 instance=ExtResource("1_ebldv")]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TRSpacer" type="Control" parent="TopRow" unique_id=288435967]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="MiddleRow" type="HBoxContainer" parent="." unique_id=1591442606]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="FoldLeftHandle" parent="MiddleRow" unique_id=581542824 instance=ExtResource("1_ebldv")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_vertical = 3
+side = 3
+
+[node name="LetterBoard" parent="MiddleRow" unique_id=1586289903 instance=ExtResource("2_jl21y")]
+layout_mode = 2
+
+[node name="FoldRightHandle" parent="MiddleRow" unique_id=1539095925 instance=ExtResource("1_ebldv")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_vertical = 3
+side = 1
+
+[node name="BottomRow" type="HBoxContainer" parent="." unique_id=1048314268]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BLSpacer" type="Control" parent="BottomRow" unique_id=1656950910]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="FoldBottomHandle" parent="BottomRow" unique_id=568574135 instance=ExtResource("1_ebldv")]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+side = 2
+
+[node name="BRSpacer" type="Control" parent="BottomRow" unique_id=343974058]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[connection signal="pulled" from="TopRow/FoldTopHandle" to="." method="_on_pulled"]
+[connection signal="released_fold" from="TopRow/FoldTopHandle" to="." method="_on_release"]
+[connection signal="pulled" from="MiddleRow/FoldLeftHandle" to="." method="_on_pulled"]
+[connection signal="released_fold" from="MiddleRow/FoldLeftHandle" to="." method="_on_release"]
+[connection signal="path_changed" from="MiddleRow/LetterBoard" to="." method="_on_path_changed"]
+[connection signal="side_fold_requested" from="MiddleRow/LetterBoard" to="." method="_on_side_fold_requested"]
+[connection signal="word_submitted" from="MiddleRow/LetterBoard" to="." method="_on_word_submitted"]
+[connection signal="pulled" from="MiddleRow/FoldRightHandle" to="." method="_on_pulled"]
+[connection signal="released_fold" from="MiddleRow/FoldRightHandle" to="." method="_on_release"]
+[connection signal="pulled" from="BottomRow/FoldBottomHandle" to="." method="_on_pulled"]
+[connection signal="released_fold" from="BottomRow/FoldBottomHandle" to="." method="_on_release"]

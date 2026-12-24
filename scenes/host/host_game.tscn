@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://dk7h8tjqyelpr"]
+
+[ext_resource type="Script" uid="uid://ckd43snnpvpbi" path="res://scripts/ui/host_game.gd" id="1_0rf8j"]
+[ext_resource type="PackedScene" uid="uid://d38g3xvnh74yx" path="res://scenes/shared/moonlit_hollow.tscn" id="2_541vk"]
+[ext_resource type="Script" uid="uid://cmyyuae5rglsa" path="res://scripts/ui/safe_margin.gd" id="3_e54w7"]
+[ext_resource type="FontFile" uid="uid://gcivrhiqmsct" path="res://assets/fonts/Fredoka-SemiBold.ttf" id="4_o1s0g"]
+[ext_resource type="PackedScene" uid="uid://clpy6lehj7f1o" path="res://scenes/host/host_player.tscn" id="5_xkdhe"]
+[ext_resource type="PackedScene" uid="uid://srx43q6r5acf" path="res://scenes/shared/letter_board.tscn" id="6_2twbm"]
+
+[node name="HostGame" type="Control" unique_id=1077115577]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0rf8j")
+
+[node name="Hollow" parent="." unique_id=1305488315 instance=ExtResource("2_541vk")]
+modulate = Color(0.78, 0.78, 0.85, 1)
+layout_mode = 1
+
+[node name="SafeMargin" type="MarginContainer" parent="." unique_id=1427658349]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("3_e54w7")
+
+[node name="Stack" type="VBoxContainer" parent="SafeMargin" unique_id=1613315211]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="SafeMargin/Stack" unique_id=1700614176]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+
+[node name="Back" type="Button" parent="SafeMargin/Stack/Header" unique_id=2024328039]
+custom_minimum_size = Vector2(136, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 21
+text = "Menu"
+
+[node name="Heading" type="Label" parent="SafeMargin/Stack/Header" unique_id=398340432]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 48
+text = "Word Fold!"
+horizontal_alignment = 1
+
+[node name="Preview" type="Label" parent="SafeMargin/Stack/Header" unique_id=2084405461]
+custom_minimum_size = Vector2(136, 44)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 21
+text = "Host preview"
+horizontal_alignment = 1
+
+[node name="Layout" type="BoxContainer" parent="SafeMargin/Stack" unique_id=1422853201]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Left" type="BoxContainer" parent="SafeMargin/Stack/Layout" unique_id=969836943]
+layout_mode = 2
+theme_override_constants/separation = 42
+alignment = 1
+vertical = true
+
+[node name="Pip" parent="SafeMargin/Stack/Layout/Left" unique_id=1275294966 instance=ExtResource("5_xkdhe")]
+layout_mode = 2
+
+[node name="Clover" parent="SafeMargin/Stack/Layout/Left" unique_id=1831311201 instance=ExtResource("5_xkdhe")]
+layout_mode = 2
+
+[node name="Stage" type="Control" parent="SafeMargin/Stack/Layout" unique_id=1002264978]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Lobby" type="CenterContainer" parent="SafeMargin/Stack/Layout/Stage" unique_id=1621656951]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Join" type="VBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Lobby" unique_id=1730764399]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Code" type="Label" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join" unique_id=1162625339]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 50
+text = "M7KP"
+horizontal_alignment = 1
+
+[node name="QR" type="TextureRect" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join" unique_id=171435890]
+texture_filter = 1
+custom_minimum_size = Vector2(222, 222)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Start" type="Button" parent="SafeMargin/Stack/Layout/Stage/Lobby/Join" unique_id=478079177]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 29
+text = "Start Game"
+
+[node name="Square" type="AspectRatioContainer" parent="SafeMargin/Stack/Layout/Stage" unique_id=896541345]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Backing" type="Panel" parent="SafeMargin/Stack/Layout/Stage/Square" unique_id=1396938112]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Letters" parent="SafeMargin/Stack/Layout/Stage/Square" unique_id=1586289903 instance=ExtResource("6_2twbm")]
+layout_mode = 2
+
+[node name="Results" type="CenterContainer" parent="SafeMargin/Stack/Layout/Stage" unique_id=1298062733]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Summary" type="VBoxContainer" parent="SafeMargin/Stack/Layout/Stage/Results" unique_id=825639219]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Scroll" type="ScrollContainer" parent="SafeMargin/Stack/Layout/Stage/Results/Summary" unique_id=424032403]
+custom_minimum_size = Vector2(420, 312)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Words" type="Label" parent="SafeMargin/Stack/Layout/Stage/Results/Summary/Scroll" unique_id=2089917402]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.078431375, 0.08235294, 0.14509805, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Again" type="Button" parent="SafeMargin/Stack/Layout/Stage/Results/Summary" unique_id=433735586]
+custom_minimum_size = Vector2(110, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_o1s0g")
+theme_override_font_sizes/font_size = 26
+text = "Play Again"
+
+[node name="Right" type="BoxContainer" parent="SafeMargin/Stack/Layout" unique_id=1323319770]
+layout_mode = 2
+theme_override_constants/separation = 42
+alignment = 1
+vertical = true
+
+[node name="Mochi" parent="SafeMargin/Stack/Layout/Right" unique_id=1628973376 instance=ExtResource("5_xkdhe")]
+layout_mode = 2
+
+[node name="Bean" parent="SafeMargin/Stack/Layout/Right" unique_id=1206383466 instance=ExtResource("5_xkdhe")]
+layout_mode = 2
+
+[node name="Bottom" type="Control" parent="SafeMargin/Stack" unique_id=733826611]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+
+[connection signal="resized" from="." to="." method="_layout_changed"]
+[connection signal="pressed" from="SafeMargin/Stack/Header/Back" to="." method="_back"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/Stage/Lobby/Join/Start" to="." method="_start"]
+[connection signal="pressed" from="SafeMargin/Stack/Layout/Stage/Results/Summary/Again" to="." method="_start"]

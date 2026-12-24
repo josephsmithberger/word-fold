@@ -1,0 +1,39 @@
+name: word-fold-local
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wordfold
+      POSTGRES_USER: wordfold
+      POSTGRES_PASSWORD: wordfold
+    volumes:
+      - wordfold-local-data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wordfold -d wordfold"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      HOST: "0.0.0.0"
+      DATABASE_URL: "postgres://wordfold:wordfold@db:5432/wordfold"
+      ALLOW_ITCH_ORIGINS: "true"
+      PUBLIC_CLIENT_URL: "http://localhost:8060"
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  wordfold-local-data:
