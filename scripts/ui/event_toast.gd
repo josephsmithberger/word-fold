@@ -47,17 +47,14 @@ func show_event(text: String, accent: Color = Color.WHITE, duration: float = 2.4
 		return
 
 	panel.pivot_offset = panel.get_combined_minimum_size() * 0.5
-	var tw := create_tween()
+	var tw := panel.create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(panel, "modulate:a", 1.0, 0.22).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(panel, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.set_parallel(false)
 	tw.tween_interval(maxf(0.4, duration))
 	tw.tween_property(panel, "modulate:a", 0.0, 0.25).set_trans(Tween.TRANS_SINE)
-	tw.tween_callback(func() -> void:
-		if is_instance_valid(panel):
-			panel.queue_free()
-	)
+	tw.tween_callback(panel.queue_free)
 
 
 func clear_all() -> void:

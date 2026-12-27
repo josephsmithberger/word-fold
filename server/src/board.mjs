@@ -307,6 +307,20 @@ export function findWords(letters, gridSize, dictionary, minLength = 3, maxWords
   return results;
 }
 
+// A path must be possible in one consistent board state, including shared corners.
+export function longestBoardWord(board, dictionary, minLength = 3) {
+  let longest = '';
+  const states = board.foldEnabled ? 16 : 1;
+  for (let mask = 0; mask < states; mask++) {
+    const folded = [1, 2, 4, 8].map(bit => Boolean(mask & bit));
+    const letters = getActiveLetters(board, folded);
+    for (const word of findWords(letters, board.gridSize, dictionary, minLength).keys()) {
+      if (word.length > longest.length) longest = word;
+    }
+  }
+  return longest;
+}
+
 export function countNewWordsForSide(board, side, dictionary, baseWords, minLength = 3, stopAt = 0) {
   if (!board || !board.foldEnabled || !dictionary || dictionary.size() === 0) return 0;
   const sideCells = getSideCells(board.gridSize, board.foldEnabled, board.foldSize, side);

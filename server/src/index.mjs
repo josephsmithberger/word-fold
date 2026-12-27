@@ -38,9 +38,9 @@ export function createWordFoldServer(overrides = {}) {
   });
 
   const server = createServer(async (request, response) => {
-    const url = new URL(request.url ?? '/', 'http://word-fold');
+    const path = request.url?.split('?', 1)[0];
 
-    if (url.pathname === '/health' && request.method === 'GET') {
+    if (path === '/health' && request.method === 'GET') {
       const dbStatus = await db.health();
       return sendJson(response, 200, {
         ok: true,
@@ -57,7 +57,8 @@ export function createWordFoldServer(overrides = {}) {
     maxPayload: 65_536,
   });
 
-  wss.on('connection', (socket) => {
+  wss.on('connection', (socket, request) => {
+    socket.on('pong', () => { socket.awaitingPong = false; });
     socket.send(
       JSON.stringify({
         type: 'hello',
@@ -66,7 +67,8 @@ export function createWordFoldServer(overrides = {}) {
       }),
     );
 
-    socket.on('message', (raw) => {
+    socket.on('message', (raw, isBinary) => {
+      if (isBinary) return socket.close(1003, 'JSON text only');
       if (!rateLimiter.allowMessage(socket)) {
         socket.send(JSON.stringify({ type: 'error', code: 'rate_limited', message: 'Slow down!' }));
         return;
@@ -80,7 +82,12 @@ export function createWordFoldServer(overrides = {}) {
         return;
       }
 
-      if (!msg || typeof msg !== 'object') {
+      if (!msg || typeof msg.type !== 'string' ||
+          ['name', 'roomCode', 'hostToken', 'reconnectToken', 'color', 'face'].some(
+            key => msg[key] != null && typeof msg[key] !== 'string'
+          ) ||
+          (msg.config != null && (typeof msg.config !== 'object' || Array.isArray(msg.config) ||
+            Object.values(msg.config).some(value => typeof value === 'object')))) {
         socket.send(JSON.stringify({ type: 'error', code: 'invalid_json' }));
         return;
       }
@@ -90,6 +97,11 @@ export function createWordFoldServer(overrides = {}) {
         return;
       }
 
+      if (['create_room', 'join_room', 'reconnect_host', 'start_round'].includes(msg.type) &&
+          !rateLimiter.allowRoomAction(getClientIp(request))) {
+        socket.send(JSON.stringify({ type: 'error', code: 'rate_limited', message: 'Try again in a moment.' }));
+        return;
+      }
       if (roomManager.handleMessage(socket, msg)) {
         return;
       }
@@ -101,14 +113,26 @@ export function createWordFoldServer(overrides = {}) {
       roomManager.handleDisconnect(socket);
     });
 
-    socket.on('error', () => {
+    socket.on('error', (error) => {
+      console.warn('Word Fold socket error', error.code ?? 'unknown');
       roomManager.handleDisconnect(socket);
     });
   });
 
+  const heartbeat = setInterval(() => {
+    for (const socket of wss.clients) {
+      if (socket.awaitingPong) socket.terminate();
+      else if (socket.readyState === 1) {
+        socket.awaitingPong = true;
+        socket.ping();
+      }
+    }
+  }, 30_000);
+  heartbeat.unref();
+
   server.on('upgrade', (request, socket, head) => {
-    const url = new URL(request.url ?? '/', 'http://word-fold');
-    if (url.pathname !== '/ws') {
+    const path = request.url?.split('?', 1)[0];
+    if (path !== '/ws') {
       socket.write('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
       socket.destroy();
       return;
@@ -122,7 +146,7 @@ export function createWordFoldServer(overrides = {}) {
     }
 
     const ip = getClientIp(request);
-    if (!rateLimiter.allowConnection(ip)) {
+    if (wss.clients.size >= 512 || !rateLimiter.allowConnection(ip)) {
       socket.write('HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\n\r\n');
       socket.destroy();
       return;
@@ -150,6 +174,7 @@ export function createWordFoldServer(overrides = {}) {
       });
     },
     async close() {
+      clearInterval(heartbeat);
       roomManager.close();
       rateLimiter.close();
       for (const client of wss.clients) {

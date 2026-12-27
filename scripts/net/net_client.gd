@@ -18,7 +18,9 @@ signal player_reconnected(player_id: String, display_name: String)
 signal round_started(board: BoardData, round_num: int, round_seconds: int, starts_at_ms: int, ends_at_ms: int, server_time_ms: int)
 signal fold_updated(side: int, folded: bool, folded_sides: Array, player_id: String)
 signal word_result_received(word: String, accepted: bool, reason: String, score: int, word_count: int)
-signal player_count_updated(player_id: String, word_count: int)
+signal player_count_updated(player_id: String, word_count: int, word: String)
+signal round_reveal_started(results: Dictionary)
+signal round_ended
 signal round_results_received(results: Dictionary)
 signal room_closed(reason: String)
 signal server_error(code: String, message: String)
@@ -105,10 +107,7 @@ func get_server_url() -> String:
 				return val
 
 	if OS.has_feature("web"):
-		var query_server := _web_query_param("server")
-		if not query_server.is_empty():
-			return query_server
-		var host := str(JavaScriptBridge.eval("(function(){try{return window.location.hostname||\"\"}catch(e){return \"\"}})()", true)).to_lower()
+		var host := str(JavaScriptBridge.get_interface("window").location.hostname).to_lower()
 		if host == "localhost" or host == "127.0.0.1":
 			return DEFAULT_LOCAL_WS
 		return DEFAULT_PROD_WS
@@ -161,9 +160,15 @@ static func sanitize_room_code(raw: String) -> String:
 func _web_query_param(key: String) -> String:
 	if not OS.has_feature("web"):
 		return ""
-	var js := "(function(){try{var k='%s';var v=new URLSearchParams(window.location.search).get(k);if(v)return v;var h=(window.location.hash||'').replace(/^#+/,'');var q=h.indexOf('?');if(q>=0)h=h.slice(q+1);return new URLSearchParams(h).get(k)||''}catch(e){return ''}})()" % key.replace("'", "")
-	var result: Variant = JavaScriptBridge.eval(js, true)
-	return str(result).strip_edges() if result != null else ""
+	var location: JavaScriptObject = JavaScriptBridge.get_interface("window").location
+	var query: JavaScriptObject = JavaScriptBridge.create_object("URLSearchParams", location.search)
+	var values: JavaScriptObject = query.getAll(key)
+	if values.length == 0 or str(values["0"]).is_empty():
+		var fragment := str(location.hash).trim_prefix("#")
+		if "?" in fragment:
+			fragment = fragment.get_slice("?", 1)
+		values = JavaScriptBridge.create_object("URLSearchParams", fragment).getAll(key)
+	return str(values["0"]).strip_edges() if values.length > 0 else ""
 
 
 static func encode_face_png_base64(img: Image) -> String:
@@ -240,6 +245,20 @@ static func _parse_timeline_entry(raw: Dictionary) -> Dictionary:
 		"points": pts,
 		"tier": tier,
 	}
+
+
+static func round_highlights(results: Dictionary) -> String:
+	var lines := PackedStringArray()
+	var record: Variant = results.get("sessionRecord")
+	if record is Dictionary:
+		var names := PackedStringArray(record.get("names", []))
+		var holder := names[0] if names.size() == 1 else "%d players" % names.size()
+		var title := "New session best!" if results.get("newRecord", false) else "Session best"
+		lines.append("%s · %s · %d pts" % [title, holder, int(record.get("score", 0))])
+	var missed := str(results.get("missedLongest", ""))
+	if not missed.is_empty():
+		lines.append("Longest missed word · %s" % missed.to_upper())
+	return "\n".join(lines)
 
 
 static func build_tally_from_results(results: Dictionary) -> Dictionary:
@@ -331,6 +350,7 @@ static func build_tally_from_results(results: Dictionary) -> Dictionary:
 		"is_tie": bool(results.get("isTie", winners.size() > 1)),
 		"word_timeline": timeline,
 		"best_word": best_word,
+		"highlights": round_highlights(results),
 	}
 
 
@@ -355,6 +375,7 @@ func host_create_room(config: BoardConfig = null) -> void:
 	_manual_close = false
 	_pending_action = {
 		"type": "create_room",
+		"syncReveal": true,
 		"config": build_config_dict(config),
 	}
 	_ensure_connected()
@@ -370,6 +391,11 @@ func host_start_round(config: BoardConfig = null) -> void:
 	if config != null:
 		msg["config"] = build_config_dict(config)
 	_send_json(msg)
+
+
+func host_complete_reveal() -> void:
+	if is_online_host() and room_phase == "revealing":
+		_send_json({"type": "reveal_complete", "round": current_round})
 
 
 func host_end_round() -> void:
@@ -473,7 +499,7 @@ func _ensure_connected() -> void:
 func _connect_socket() -> void:
 	_close_socket()
 	_ws = WebSocketPeer.new()
-	_ws.inbound_buffer_size = 262144
+	_ws.inbound_buffer_size = 1048576 # Host reconnect can include eight face images.
 	_ws.outbound_buffer_size = 131072
 	_connected = false
 	_hello_received = false
@@ -610,11 +636,24 @@ func _handle_raw_message(raw: String) -> void:
 			reconnect_token = str(msg.get("reconnectToken", reconnect_token))
 			waiting_for_next_round = bool(msg.get("waitingForNextRound", false))
 			pending_join_room_code = ""
+			if _last_profile != null:
+				_last_profile.display_name = str(msg.get("name", _last_profile.display_name))
 			joined_room.emit(room_code, player_id, waiting_for_next_round)
 
 		"room_state":
+			var previous_phase := room_phase
+			var previous_round := current_round
 			_apply_room_state(msg)
 			room_state_synced.emit(msg)
+			if room_phase == "results" and previous_phase != "results" and not last_results.is_empty():
+				round_results_received.emit(last_results)
+			elif room_phase == "revealing":
+				if is_online_host() and not last_results.is_empty():
+					host_complete_reveal()
+				elif previous_phase != "revealing":
+					round_ended.emit()
+			elif room_phase == "playing" and current_board != null and current_round != previous_round:
+				round_started.emit(current_board, current_round, current_round_seconds, current_starts_at_ms, current_ends_at_ms, int(msg.get("serverTime", 0)))
 
 		"player_joined":
 			var pdict := msg.get("player", {}) as Dictionary
@@ -686,7 +725,15 @@ func _handle_raw_message(raw: String) -> void:
 			var wc := int(msg.get("wordCount", 0))
 			if players.has(pid):
 				players[pid]["word_count"] = wc
-			player_count_updated.emit(pid, wc)
+			player_count_updated.emit(pid, wc, str(msg.get("word", "")))
+
+		"round_reveal":
+			room_phase = "revealing"
+			round_reveal_started.emit(msg)
+
+		"round_ended":
+			room_phase = "revealing"
+			round_ended.emit()
 
 		"round_results":
 			room_phase = "results"

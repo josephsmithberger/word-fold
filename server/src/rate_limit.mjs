@@ -29,12 +29,16 @@ export function createRateLimiter(options = {}) {
   cleanupTimer.unref?.();
 
   return {
-    allowConnection(ip) {
+    allowRoomAction(ip) {
+      // Shared by reconnects from the same network, including a whole family.
+      return this.allowConnection('room:' + ip, options.roomActionLimit ?? 60);
+    },
+    allowConnection(ip, limit = connectLimit) {
       const key = ip || 'unknown';
       const now = Date.now();
       const existing = ipWindows.get(key) ?? [];
       const recent = existing.filter((ts) => now - ts < connectWindowMs);
-      if (recent.length >= connectLimit) {
+      if (recent.length >= limit) {
         ipWindows.set(key, recent);
         return false;
       }

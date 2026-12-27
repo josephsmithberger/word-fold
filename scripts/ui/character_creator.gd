@@ -34,6 +34,11 @@ var _using_custom_face := false
 var _last_name_text := ""
 var _last_room_text := ""
 var _joining := false
+var _web_name: JavaScriptObject
+var _web_code: JavaScriptObject
+var _web_key: JavaScriptObject
+var _web_view_changed: JavaScriptObject
+var _web_view: JavaScriptObject
 
 
 func _ready() -> void:
@@ -101,12 +106,118 @@ func _ready() -> void:
 	_last_name_text = _name_input.text
 	_last_room_text = _room_code_input.text
 	_sync_join_state()
-	if not OS.has_feature("web") and _room_code_input.text.length() == 4 and _name_input.text.is_empty():
+	if OS.has_feature("web"):
+		# Safari needs a direct tap on an editable DOM element. A canvas blur
+		# is expected when the browser hands focus to the keyboard.
+		_web_key = JavaScriptBridge.create_callback(_on_web_key)
+		_web_name = _make_web_field(_name_input, "words", "next")
+		_web_code = _make_web_field(_room_code_input, "characters", "go")
+		_web_view = JavaScriptBridge.get_interface("window").visualViewport
+		if _web_view != null:
+			_web_view_changed = JavaScriptBridge.create_callback(_on_web_view_changed)
+			_web_view.addEventListener("resize", _web_view_changed)
+			_web_view.addEventListener("scroll", _web_view_changed)
+			JavaScriptBridge.get_interface("window").addEventListener("scroll", _web_view_changed)
+	elif _room_code_input.text.length() == 4 and _name_input.text.is_empty():
 		_name_input.grab_focus()
 	_layout_changed()
 
 
+func _make_web_field(field: LineEdit, capitals: String, enter_hint: String) -> JavaScriptObject:
+	var document := JavaScriptBridge.get_interface("document")
+	var element: JavaScriptObject = document.createElement("input")
+	element.type = "text"
+	element.value = field.text
+	element.placeholder = field.placeholder_text
+	element.maxLength = field.max_length
+	element.autocomplete = "off"
+	element.spellcheck = false
+	element.setAttribute("aria-label", field.placeholder_text)
+	element.setAttribute("autocorrect", "off")
+	element.setAttribute("autocapitalize", capitals)
+	element.setAttribute("enterkeyhint", enter_hint)
+	element.style.cssText = "position:absolute;box-sizing:border-box;text-align:center;color-scheme:dark;touch-action:manipulation;user-select:text;-webkit-user-select:text;z-index:1"
+	element.addEventListener("keydown", _web_key)
+	document.body.appendChild(element)
+	# Keep the LineEdit in its container as the layout and validation source.
+	field.self_modulate.a = 0.0
+	field.focus_mode = Control.FOCUS_NONE
+	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Both positions depend on both rectangles. Wait for containers to finish
+	# laying out their children before measuring either field.
+	field.item_rect_changed.connect(_on_web_view_changed, CONNECT_DEFERRED)
+	return element
+
+
+func _place_web_field(field: LineEdit, element: JavaScriptObject) -> void:
+	# Map the logical game rectangle into CSS pixels, including Retina displays.
+	var canvas: JavaScriptObject = JavaScriptBridge.get_interface("document").querySelector("canvas")
+	var bounds: JavaScriptObject = canvas.getBoundingClientRect()
+	var scale_xy := Vector2(bounds.width, bounds.height) / get_viewport_rect().size
+	var rect := field.get_global_rect()
+	# Use page coordinates throughout. Safari can scroll the document as
+	# well as pan the visible viewport when refocusing a field.
+	var origin := Vector2(canvas.offsetLeft, canvas.offsetTop)
+	var pos := rect.position * scale_xy + origin
+	var extent := rect.size * scale_xy
+	# iOS shrinks the visible area without resizing the game canvas. Move
+	# both fields together so Next and Go stay usable above the keyboard.
+	if _web_view != null:
+		var top := _name_input.get_global_rect().position.y * scale_xy.y + origin.y
+		var bottom := _room_code_input.get_global_rect().end.y * scale_xy.y + origin.y
+		var visible_start := float(_web_view.pageTop)
+		var visible_end := visible_start + float(_web_view.height)
+		pos.y += maxf(visible_start + 6.0 - top, minf(0.0, visible_end - 16.0 - bottom))
+	element.style.left = "%fpx" % pos.x
+	element.style.top = "%fpx" % pos.y
+	element.style.width = "%fpx" % extent.x
+	element.style.height = "%fpx" % extent.y
+	element.style.fontSize = "%fpx" % maxf(16.0, extent.y * 0.5)
+
+
+func _on_web_view_changed(_args: Array = []) -> void:
+	if is_inside_tree() and _web_name != null and _web_code != null:
+		_place_web_field(_name_input, _web_name)
+		_place_web_field(_room_code_input, _web_code)
+
+
+func _on_web_key(args: Array) -> void:
+	var event: JavaScriptObject = args[0]
+	if event.isComposing or event.key != "Enter":
+		return
+	event.preventDefault()
+	if event.target.enterKeyHint == "next" and str(_web_code.value).length() < 4:
+		_web_code.focus()
+	else:
+		event.target.blur()
+		_on_join_pressed.call_deferred()
+
+
+func _read_web_fields() -> void:
+	if _web_name == null:
+		return
+	var display_name := str(_web_name.value)
+	var raw_code := str(_web_code.value)
+	if display_name != _name_input.text:
+		_name_input.text = display_name
+	if raw_code != _room_code_input.text:
+		var code := NetClientScript.sanitize_room_code(raw_code)
+		if raw_code != code:
+			var caret: int = int(_web_code.selectionStart)
+			_web_code.value = code
+			_web_code.setSelectionRange(caret, caret)
+		_room_code_input.text = code
+
+
 func _exit_tree() -> void:
+	if _web_view != null:
+		_web_view.removeEventListener("resize", _web_view_changed)
+		_web_view.removeEventListener("scroll", _web_view_changed)
+		JavaScriptBridge.get_interface("window").removeEventListener("scroll", _web_view_changed)
+	for element in [_web_name, _web_code]:
+		if element != null:
+			element.removeEventListener("keydown", _web_key)
+			element.remove()
 	if NetClient.joined_room.is_connected(_on_joined_room):
 		NetClient.joined_room.disconnect(_on_joined_room)
 	if NetClient.server_error.is_connected(_on_server_error):
@@ -116,6 +227,7 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
+	_read_web_fields()
 	if _name_input.text != _last_name_text:
 		_last_name_text = _name_input.text
 		_sync_join_state()
@@ -151,6 +263,7 @@ func _layout_changed() -> void:
 		return
 	var portrait := size.y > size.x
 	_layout.vertical = portrait
+	_on_web_view_changed()
 
 
 func _select_color(color: Color) -> void:
@@ -212,7 +325,7 @@ func _on_photo_taken(image: Image) -> void:
 	_preview_char.set_face_image(image)
 	_preview_char.play_celebrate()
 	_shutter_btn.text = "Retake Photo"
-	_status_label.text = "Looking great! Enter your name to join."
+	_status_label.text = "Ready to join! Your name is optional."
 	_sync_join_state()
 
 
@@ -235,6 +348,7 @@ func _on_name_changed(_text: String) -> void:
 
 
 func _on_name_submitted(_text: String) -> void:
+	_name_input.release_focus()
 	_last_name_text = _name_input.text
 	_sync_join_state()
 	if _room_code_input.text.strip_edges().length() < 4:
@@ -256,6 +370,7 @@ func _on_room_code_changed(new_text: String) -> void:
 
 
 func _on_room_code_submitted(_text: String) -> void:
+	_room_code_input.release_focus()
 	_last_room_text = _room_code_input.text
 	_sync_join_state()
 	if not _join_btn.disabled:
@@ -263,17 +378,17 @@ func _on_room_code_submitted(_text: String) -> void:
 
 
 func _sync_join_state() -> void:
-	var has_name := not _name_input.text.strip_edges().is_empty()
 	var has_room := NetClientScript.sanitize_room_code(_room_code_input.text).length() == 4
-	_join_btn.disabled = _joining or not (has_name and has_room and _has_face)
+	_join_btn.disabled = _joining or not (has_room and _has_face)
 
 
 func _on_join_pressed() -> void:
 	if _joining:
 		return
+	_read_web_fields()
 	var clean_name := _name_input.text.strip_edges()
 	var clean_code := NetClientScript.sanitize_room_code(_room_code_input.text)
-	if clean_name.is_empty() or clean_code.length() != 4:
+	if clean_code.length() != 4:
 		_sync_join_state()
 		return
 	var face := _face_image if _face_image != null else FacePatchBuilder.make_default_face(_selected_color)

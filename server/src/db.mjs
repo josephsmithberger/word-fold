@@ -21,6 +21,8 @@ export function createDb(dbConfig) {
     connectionTimeoutMillis: 5_000,
   });
 
+  pool.on('error', error => console.warn('Word Fold database connection error', error.code ?? 'unknown'));
+
   return {
     enabled: true,
     query: (text, params) => pool.query(text, params),

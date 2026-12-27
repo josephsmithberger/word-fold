@@ -236,7 +236,7 @@ custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_cfn5n")
 theme_override_font_sizes/font_size = 24
-placeholder_text = "Your name"
+placeholder_text = "Your name (optional)"
 alignment = 1
 max_length = 16
 

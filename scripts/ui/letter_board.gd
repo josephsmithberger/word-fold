@@ -96,13 +96,11 @@ func _update_tile_typography() -> void:
 	if _board == null or _tiles.is_empty():
 		return
 	var sep: int = 4 if _board.grid_size >= 7 else 6
-	var tile_side: float = 0.0
-	if _tiles[0].size.x > 0.0 and _tiles[0].size.y > 0.0:
-		tile_side = minf(_tiles[0].size.x, _tiles[0].size.y)
-	else:
-		var usable: float = minf(size.x, size.y) - float(sep * (_board.grid_size - 1))
-		tile_side = maxf(20.0, usable / float(_board.grid_size))
-	var font_size: int = clampi(int(tile_side * 0.55), 14, 88)
+	# The grid may still have its hidden or previous size during container layout.
+	# Derive type from the allocated square so the label minimum cannot grow it.
+	var usable := minf(size.x, size.y) - float(sep * (_board.grid_size - 1))
+	var tile_side := maxf(1.0, floorf(usable / _board.grid_size))
+	var font_size := clampi(int(tile_side * 0.52), 8, 88)
 	for tile in _tiles:
 		tile.set_letter_font_size(font_size)
 	_path_line.width = clampf(tile_side * 0.14, 4.0, 10.0)

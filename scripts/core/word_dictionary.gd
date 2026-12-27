@@ -1,15 +1,19 @@
 class_name WordDictionary
 extends RefCounted
 
-const DEFAULT_PATH: String = "res://data/dictionaries/enable1.txt"
+const DEFAULT_PATH: String = "res://data/dictionaries/enable1.res"
 
 var _words: PackedStringArray = PackedStringArray()
 
 
 func load_from_file(path: String = DEFAULT_PATH) -> bool:
-	if not FileAccess.file_exists(path):
-		return false
-	var raw: String = FileAccess.get_file_as_string(path)
+	var raw: String
+	if path == DEFAULT_PATH:
+		# Xogot Games exports imported resources but can omit loose text files.
+		var data: PackedByteArray = preload("res://data/dictionaries/enable1.res").get_meta("words")
+		raw = data.get_string_from_utf8()
+	elif FileAccess.file_exists(path):
+		raw = FileAccess.get_file_as_string(path)
 	if raw.is_empty():
 		return false
 	raw = raw.replace("\r", "")

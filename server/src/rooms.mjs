@@ -3,6 +3,7 @@ import {
   basePointsForLength,
   generateBoard,
   lengthMultiplier,
+  longestBoardWord,
   normalizeBoardConfig,
   pathToWord,
   scoreWord,
@@ -72,11 +73,17 @@ function sanitizeFace(raw) {
   const cleaned = raw.trim();
   if (!cleaned || cleaned.length > MAX_FACE_BASE64_LEN) return '';
   if (!BASE64_RE.test(cleaned)) return '';
-  return cleaned;
+  const png = Buffer.from(cleaned, 'base64');
+  if (png.length < 33 || png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' ||
+      png.toString('ascii', 12, 16) !== 'IHDR') return '';
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  return width && height && width <= 96 && height <= 96 ? cleaned : '';
 }
 
 function sendJson(socket, payload) {
   if (!socket || socket.readyState !== 1) return;
+  if (socket.bufferedAmount > 1024 * 1024) return socket.terminate();
   socket.send(JSON.stringify(payload));
 }
 
@@ -169,7 +176,7 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
     if (room.phase === 'playing' && room.board) {
       payload.board = serializeBoard(room, room.sharedFoldedSides);
     }
-    if (room.phase === 'results' && room.lastResults) {
+    if (room.phase === 'revealing' || room.phase === 'results') {
       payload.lastResults = room.lastResults;
     }
     sendJson(room.hostSocket, payload);
@@ -202,6 +209,12 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
     }
     if (room.phase === 'results' && room.lastResults) {
       payload.lastResults = room.lastResults;
+    }
+    if (room.phase === 'revealing') {
+      // Rejoining during the count-up must not expose the new totals either.
+      for (const entry of payload.players) {
+        entry.totalScore -= room.lastResults.players[entry.id]?.score ?? 0;
+      }
     }
     sendJson(player.socket, payload);
   }
@@ -355,7 +368,19 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
       }
     }
 
+    const newRecord = tally.bestScore > (room.record?.score ?? 0);
+    if (newRecord) {
+      room.record = {
+        score: tally.bestScore,
+        names: tally.winnerIds.map(id => room.players.get(id).name),
+        round: room.round,
+      };
+    }
+    const capturedLongest = tally.wordTimeline.some(entry => entry.length >= room.longest.length);
     const resultsPayload = {
+      sessionRecord: room.record,
+      newRecord,
+      missedLongest: capturedLongest ? '' : room.longest,
       type: 'round_results',
       round: room.round,
       wordsByPlayer,
@@ -372,19 +397,39 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
     };
     room.lastResults = resultsPayload;
 
-    sendJson(room.hostSocket, resultsPayload);
-    broadcastToPlayers(room, resultsPayload);
+    if (room.syncReveal) {
+      room.phase = 'revealing';
+      sendJson(room.hostSocket, { ...resultsPayload, type: 'round_reveal' });
+      broadcastToPlayers(room, { type: 'round_ended', round: room.round });
+      // A suspended host tab must not strand the room.
+      const timeout = timing.revealTimeoutMs ?? (15000 + 600 * tally.wordTimeline.length);
+      room.roundTimer = setTimeout(() => publishResults(room), timeout);
+      room.roundTimer.unref?.();
+    } else {
+      // Hosts from older cached builds do not acknowledge the reveal.
+      publishResults(room);
+    }
 
     if (db?.enabled && typeof db.query === 'function') {
       db.query(
         `INSERT INTO match_history (room_code, mode, player_count, rounds_played, fold_permanent)
          VALUES ($1, $2, $3, $4, $5)`,
         [room.code, 'multiplayer', room.players.size, room.round, room.config.foldPermanent],
-      ).catch(() => {});
+      ).catch(() => console.warn('Could not save Word Fold match summary'));
     }
   }
 
+  function publishResults(room) {
+    if (room.roundTimer) clearTimeout(room.roundTimer);
+    room.roundTimer = null;
+    room.phase = 'results';
+    room.lastResults.serverTime = Date.now();
+    sendJson(room.hostSocket, room.lastResults);
+    broadcastToPlayers(room, room.lastResults);
+  }
+
   function handleCreateRoom(socket, msg) {
+    if (rooms.size >= 128) return sendError(socket, 'busy', 'Server is busy. Try again shortly.');
     detachSocket(socket);
     const roomCode = generateRoomCode(rooms);
     const hostToken = randomHex(16);
@@ -397,6 +442,8 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
       hostSocket: socket,
       hostGraceTimer: null,
       phase: 'lobby',
+      syncReveal: msg.syncReveal === true,
+      record: null,
       round: 0,
       config: roomConfig,
       players: new Map(),
@@ -439,6 +486,7 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
       clearTimeout(room.hostGraceTimer);
       room.hostGraceTimer = null;
     }
+    if (room.hostSocket) socketMeta.delete(room.hostSocket);
     room.hostSocket = socket;
     socketMeta.set(socket, { roomCode: code, role: 'host', playerId: null });
     touchRoom(room);
@@ -474,6 +522,7 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
           clearTimeout(existing.disconnectTimer);
           existing.disconnectTimer = null;
         }
+        if (existing.socket) socketMeta.delete(existing.socket);
         existing.socket = socket;
         existing.connected = true;
 
@@ -504,6 +553,7 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
           type: 'joined_room',
           roomCode: code,
           playerId: existing.id,
+          name: existing.name,
           reconnectToken: existing.reconnectToken,
           waitingForNextRound: existing.joinedMidRound && room.phase === 'playing',
           serverTime: Date.now(),
@@ -536,9 +586,6 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
       }
     }
 
-    if (!rawName) {
-      return sendError(socket, 'invalid_name', 'Please enter a display name.');
-    }
     if (room.players.size >= MAX_PLAYERS) {
       return sendError(socket, 'room_full', 'Room is full (max 8 players).');
     }
@@ -550,9 +597,16 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
     const face = sanitizeFace(msg.face);
     const joinedMidRound = room.phase === 'playing';
 
+    let name = rawName;
+    if (!name) {
+      const used = new Set(Array.from(room.players.values(), p => p.name.toLowerCase()));
+      let number = 1;
+      while (used.has(`guest ${number}`)) number++;
+      name = `Guest ${number}`;
+    }
     const player = {
       id: playerId,
-      name: rawName,
+      name,
       color,
       face,
       reconnectToken: newToken,
@@ -575,6 +629,7 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
       type: 'joined_room',
       roomCode: code,
       playerId,
+      name,
       reconnectToken: newToken,
       waitingForNextRound: joinedMidRound,
       serverTime: Date.now(),
@@ -607,6 +662,8 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
     if (msg.hostToken && msg.hostToken !== room.hostToken) {
       return sendError(socket, 'unauthorized', 'Invalid host token.');
     }
+    if (room.phase === 'playing') return sendError(socket, 'already_playing', 'Round already active.');
+    if (room.phase === 'revealing') return sendError(socket, 'revealing', 'Finish the reveal first.');
     if (room.players.size < 1) {
       return sendError(socket, 'no_players', 'Wait for at least 1 player to join.');
     }
@@ -622,6 +679,7 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
     const seed =
       Number.isInteger(msg.seed) && msg.seed >= 0 ? msg.seed : undefined;
     room.board = generateBoard(room.config, dictionary, seed);
+    room.longest = longestBoardWord(room.board, dictionary, room.config.minWordLength);
     room.round += 1;
     room.phase = 'playing';
     room.sharedFoldedSides = [false, false, false, false];
@@ -798,9 +856,10 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
       score,
       wordCount: player.words.size,
     });
-    // Never leak submitted word text to host or other players during the round.
+    // Only the spectator display gets the live word.
     sendJson(room.hostSocket, {
       type: 'player_count_update',
+      word,
       playerId: player.id,
       wordCount: player.words.size,
     });
@@ -838,6 +897,13 @@ export function createRoomManager({ config, dictionary, db, timing = {} }) {
         case 'start_round':
           handleStartRound(socket, msg);
           return true;
+        case 'reveal_complete': {
+          const room = rooms.get(socketMeta.get(socket)?.roomCode);
+          if (room?.hostSocket === socket && room.phase === 'revealing' && msg.round === room.round) {
+            publishResults(room);
+          }
+          return true;
+        }
         case 'end_round':
           handleEndRound(socket, msg);
           return true;

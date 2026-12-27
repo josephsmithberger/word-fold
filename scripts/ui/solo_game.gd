@@ -1,6 +1,7 @@
 class_name SoloGame
 extends Control
 
+const NetClientScript := preload("res://scripts/net/net_client.gd")
 const RECORDS_PATH := "user://solo_records.cfg"
 
 @export var config: BoardConfig
@@ -76,11 +77,16 @@ func _ready() -> void:
 		NetClient.fold_updated.connect(_on_net_fold_updated)
 		NetClient.word_result_received.connect(_on_net_word_result)
 		NetClient.round_started.connect(_on_net_round_started)
+		NetClient.round_ended.connect(_on_round_ended)
 		NetClient.round_results_received.connect(_on_net_round_results)
 		NetClient.player_joined.connect(_on_net_player_joined)
 		NetClient.player_left.connect(_on_net_player_left)
 		NetClient.room_closed.connect(_on_net_room_closed)
-		if NetClient.current_board != null:
+		if NetClient.room_phase == "results" and not NetClient.last_results.is_empty():
+			_on_net_round_results(NetClient.last_results)
+		elif NetClient.room_phase == "revealing":
+			_on_round_ended()
+		elif NetClient.current_board != null:
 			var show_cd := not NetClient.has_round_started_on_server()
 			on_network_round_start(NetClient.current_board, NetClient.current_round_seconds, show_cd)
 			if not NetClient.my_round_words.is_empty():
@@ -315,6 +321,11 @@ func _on_menu_pressed() -> void:
 
 
 func _on_play_again_pressed() -> void:
+	if online_multiplayer and not _round_active:
+		if NetClient.room_phase == "results":
+			_reveal_token += 1
+			get_tree().change_scene_to_file("res://scenes/player/waiting_room.tscn")
+		return
 	if not _round_active:
 		start_round()
 		return
@@ -394,8 +405,8 @@ func _finish_round() -> void:
 	for word: String in _found_words:
 		if word.length() > longest.length():
 			longest = word
-	var possible := WordSolver.find_words(_board.front_letters, _board.grid_size, _dictionary, config.min_word_length, 500)
-	var count := "500+" if possible.size() >= 500 else str(possible.size())
+	var possible := WordSolver.find_words(_board.front_letters, _board.grid_size, _dictionary, config.min_word_length)
+	var count := str(possible.size())
 
 	var prev_best := _load_best_score(config.grid_size)
 	var is_new_best := _score > 0 and _score > prev_best
@@ -431,6 +442,32 @@ func _finish_round() -> void:
 		"stats_text": stats_text,
 	}
 	_run_reveal_sequence(_last_reveal_state, my_token)
+	_show_longest_missed(possible, longest.length(), _last_reveal_state)
+
+
+func _show_longest_missed(front: Dictionary, captured_length: int, state: Dictionary) -> void:
+	# Spread the searches across frames. Never change the player's actual folds.
+	var best := ""
+	var candidate := BoardData.new()
+	candidate.grid_size = _board.grid_size
+	candidate.fold_size = _board.fold_size
+	candidate.front_letters = _board.front_letters
+	candidate.back_letters = _board.back_letters
+	for mask in range(16 if _board.fold_enabled else 1):
+		var words := front
+		if mask > 0:
+			await get_tree().process_frame
+			if not is_inside_tree() or _round_active or not is_same(state, _last_reveal_state):
+				return
+			for side in 4:
+				candidate.folded_sides[side] = bool(mask & (1 << side))
+			words = WordSolver.find_words(candidate.get_active_letters(), candidate.grid_size, _dictionary, config.min_word_length)
+		for word: String in words:
+			if word.length() > best.length():
+				best = word
+	if best.length() > captured_length:
+		state["stats_text"] += "\nLongest missed word · " + best.to_upper()
+		_summary_stats.text = state["stats_text"]
 
 
 func _run_reveal_sequence(state: Dictionary, token: int) -> void:
@@ -493,7 +530,7 @@ func _apply_final_showcase(state: Dictionary) -> void:
 	_found_scroll.modulate.a = 1.0
 	_skip_reveal_btn.visible = false
 	_play_again_btn.visible = true
-	_play_again_btn.text = "Play Again"
+	_play_again_btn.text = "Doodle" if online_multiplayer else "Play Again"
 
 	if _winner_char != null:
 		if celebrate_big:
@@ -587,7 +624,7 @@ func on_network_round_ended(rank: int, total_players: int, final_score: int, is_
 		"show_crown": is_winner,
 		"is_new_best": false,
 		"celebrate_big": is_winner,
-		"stats_text": "%s   ·   %d players" % [_word_count_label.text, total_players],
+		"stats_text": "%d word%s   ·   %d player%s" % [NetClient.my_round_words.size(), "" if NetClient.my_round_words.size() == 1 else "s", total_players, "" if total_players == 1 else "s"],
 	}
 	_run_reveal_sequence(_last_reveal_state, my_token)
 
@@ -628,6 +665,13 @@ func _on_net_round_started(board: BoardData, _round_num: int, round_seconds: int
 	on_network_round_start(board, round_seconds, true)
 
 
+func _on_round_ended() -> void:
+	_round_active = false
+	_on_menu_pressed()
+	_summary_title.text = "Time’s Up!"
+	_summary_stats.text = "Watch the word reveal on the host screen."
+
+
 func _on_net_round_results(results: Dictionary) -> void:
 	if not online_multiplayer:
 		return
@@ -658,8 +702,16 @@ func _on_net_round_results(results: Dictionary) -> void:
 		parts.append("%s (+%d shared)" % [w.to_upper(), pts])
 	_found_scroll.visible = not parts.is_empty()
 	_words.text = "   ·   ".join(parts)
-	_play_again_btn.text = "Waiting for host…"
-	_play_again_btn.disabled = true
+	var highlights := NetClientScript.round_highlights(results)
+	if not highlights.is_empty():
+		_last_reveal_state["stats_text"] += "\n" + highlights
+		_summary_stats.text = _last_reveal_state["stats_text"]
+	_play_again_btn.text = "Doodle"
+	_play_again_btn.disabled = false
+	var token := _reveal_token
+	await get_tree().create_timer(8.0).timeout
+	if is_inside_tree() and token == _reveal_token and NetClient.room_phase == "results":
+		_on_play_again_pressed()
 
 
 func _on_net_player_joined(_pid: String, display_name: String, tint: Color, _face: Image) -> void:

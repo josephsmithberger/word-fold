@@ -7,9 +7,11 @@ import {
   findWords,
   getSideCells,
   lengthMultiplier,
+  longestBoardWord,
   scoreWord,
   tallyMultiplayerRound,
 } from '../src/board.mjs';
+import { createDictionary } from '../src/dictionary.mjs';
 import { createWordFoldServer } from '../src/index.mjs';
 
 function createClient(wsUrl) {
@@ -115,7 +117,7 @@ test('full multiplayer room lifecycle: create, join, face privacy, start, fold, 
   await p2.waitForType('hello');
 
   // Create room
-  host.send({ type: 'create_room', config: { gridSize: 5, roundSeconds: 60, foldScope: 'personal' } });
+  host.send({ type: 'create_room', syncReveal: true, config: { gridSize: 5, roundSeconds: 60, foldScope: 'personal' } });
   const created = await host.waitForType('room_created');
   assert.match(created.roomCode, /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/);
   assert.ok(created.hostToken);
@@ -133,7 +135,7 @@ test('full multiplayer room lifecycle: create, join, face privacy, start, fold, 
   assert.equal(badRoomErr.code, 'room_not_found');
 
   // P1 joins with face
-  const sampleFace = Buffer.from('fake-png-bytes').toString('base64');
+  const sampleFace = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=';
   p1.send({ type: 'join_room', roomCode: created.roomCode, name: 'Alice', color: '#ffcf88', face: sampleFace });
   const p1Joined = await p1.waitForType('joined_room');
   assert.equal(p1Joined.roomCode, created.roomCode);
@@ -186,11 +188,12 @@ test('full multiplayer room lifecycle: create, join, face privacy, start, fold, 
   assert.equal(p1Shared.word, sharedWord);
   assert.equal(p1Shared.wordCount, 1);
 
-  // Host gets count update WITHOUT word text
+  // Only the host gets live word text
   const countUpd = await host.waitForType('player_count_update');
   assert.equal(countUpd.playerId, p1Joined.playerId);
   assert.equal(countUpd.wordCount, 1);
-  assert.equal(countUpd.word, undefined);
+  assert.equal(countUpd.word, sharedWord);
+  assert.ok(!p2.drain().some(m => m.type === 'player_count_update'));
 
   // Duplicate submission by same player rejected
   p1.send({ type: 'submit_word', path: sharedPath });
@@ -245,7 +248,21 @@ test('full multiplayer room lifecycle: create, join, face privacy, start, fold, 
 
   // End round via host command
   host.send({ type: 'end_round', hostToken: created.hostToken });
+  const preview = await host.waitForType('round_reveal');
+  await p1.waitForType('round_ended');
+  p1.send({ type: 'reveal_complete', round: 1 });
+  host.send({ type: 'reveal_complete', round: 0 });
+  p2.send({ type: 'join_room', roomCode: created.roomCode, reconnectToken: p2Joined.reconnectToken });
+  const hidden = await p2.waitForType('room_state');
+  assert.equal(hidden.phase, 'revealing');
+  assert.equal(hidden.lastResults, undefined);
+  assert.ok(hidden.players.every(p => p.totalScore === 0));
+  assert.ok(!p1.drain().some(m => m.type === 'round_results'));
+  host.send({ type: 'reveal_complete', round: 1 });
   const hostResults = await host.waitForType('round_results');
+  assert.equal(hostResults.newRecord, true);
+  assert.equal(hostResults.sessionRecord.score, preview.bestScore);
+  assert.deepEqual(hostResults.sessionRecord.names, ['Alice']);
   const p1Results = await p1.waitForType('round_results');
   assert.equal(hostResults.round, 1);
   assert.deepEqual(hostResults.players[p1Joined.playerId].duplicateWords, [sharedWord]);
@@ -261,6 +278,14 @@ test('full multiplayer room lifecycle: create, join, face privacy, start, fold, 
   assert.equal(hostResults.wordTimeline[0].isShared, true);
   assert.ok(hostResults.bestWord && hostResults.bestWord.points > 0);
   assert.ok(hostResults.players[p1Joined.playerId].wordScores[uniqueWord]);
+  host.send({ type: 'start_round', config: { gridSize: 8, foldEnabled: false } });
+  const next = await host.waitForType('round_started');
+  host.send({ type: 'end_round' });
+  const second = await host.waitForType('round_reveal');
+  assert.equal(second.newRecord, false);
+  assert.deepEqual(second.sessionRecord, hostResults.sessionRecord);
+  assert.equal(second.missedLongest, longestBoardWord(next.board, app.dictionary));
+  assert.ok(second.missedLongest.length >= 3);
 });
 
 test('Boggle Party length scoring, multipliers, and wordTimeline ordering', () => {
@@ -455,4 +480,58 @@ test('mid-round joiner waits for next round and automatic timer ends round', asy
   const lateRound2 = await late.waitForType('round_started');
   assert.equal(lateRound2.round, 2);
   assert.equal(lateRound2.board.frontLetters.length, 25);
+});
+
+
+test('longest word respects Qu, side combinations and disabled folds', () => {
+  const board = {
+    gridSize: 3, foldSize: 1, foldEnabled: false,
+    frontLetters: ['C','A','T','X','E','X','X','X','X'],
+    backLetters: ['Qu','I','X','X','X','T','X','X','X'],
+  };
+  const dictionary = createDictionary({ words: ['cat', 'quiet', 'quieter'] });
+  assert.equal(longestBoardWord(board, dictionary), 'cat');
+  board.foldEnabled = true;
+  assert.equal(longestBoardWord(board, dictionary), 'quiet');
+});
+
+test('blank names get distinct guest names and stalled reveals recover', async t => {
+  const { app, wsUrl } = await startServer({ timing: { revealTimeoutMs: 80 } });
+  t.after(() => app.close());
+  const host = await createClient(wsUrl);
+  const a = await createClient(wsUrl);
+  const b = await createClient(wsUrl);
+  t.after(() => [host, a, b].forEach(c => c.close()));
+  host.send({ type: 'create_room', syncReveal: true });
+  const { roomCode } = await host.waitForType('room_created');
+  a.send({ type: 'join_room', roomCode, name: '   ' });
+  assert.equal((await a.waitForType('joined_room')).name, 'Guest 1');
+  b.send({ type: 'join_room', roomCode });
+  assert.equal((await b.waitForType('joined_room')).name, 'Guest 2');
+  host.send({ type: 'start_round' });
+  await host.waitForType('round_started');
+  host.send({ type: 'end_round' });
+  await host.waitForType('round_reveal');
+  assert.equal((await a.waitForType('round_results')).newRecord, false);
+});
+
+
+test('room actions are bounded and replaced host sockets lose control', async t => {
+  const { app, wsUrl } = await startServer({ rateLimit: { roomActionLimit: 4 } });
+  t.after(() => app.close());
+  const host = await createClient(wsUrl);
+  const replacement = await createClient(wsUrl);
+  t.after(() => [host, replacement].forEach(c => c.close()));
+  host.send({ type: 'create_room', config: { gridSize: {} } });
+  assert.equal((await host.waitForType('error')).code, 'invalid_json');
+  host.send({ type: 'create_room' });
+  const { roomCode, hostToken } = await host.waitForType('room_created');
+  replacement.send({ type: 'reconnect_host', roomCode, hostToken });
+  await replacement.waitForType('room_created');
+  host.send({ type: 'start_round', hostToken });
+  assert.equal((await host.waitForType('error')).code, 'unauthorized');
+  host.send({ type: 'join_room', roomCode, face: 'YWJj' });
+  assert.equal((await replacement.waitForType('player_joined')).player.face, undefined);
+  host.send({ type: 'create_room' });
+  assert.equal((await host.waitForType('error')).code, 'rate_limited');
 });

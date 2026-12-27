@@ -67,8 +67,12 @@ func celebrate(word: String) -> void:
 		score += WordScorer.score_word(word)
 	_status_token += 1
 	var my_token := _status_token
-	# Never reveal word counts or score totals during the live round!
-	_status.text = "Word!"
+	_status.text = word.to_upper() + "!" if not word.is_empty() else "Word!"
+	var available := custom_minimum_size.x - 32.0
+	var font := _status.get_theme_font("font")
+	var font_size := 18 if custom_minimum_size.x < 150.0 else 23
+	var width := font.get_string_size(_status.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	_status.add_theme_font_size_override("font_size", maxi(10, int(font_size * minf(1.0, available / maxf(width, 1.0)))))
 	if _animation != null and _animation.is_valid():
 		_animation.kill()
 	_spark.text = "!"
@@ -85,8 +89,9 @@ func celebrate(word: String) -> void:
 	_animation.tween_property(_spark, "modulate:a", 0.0, 0.28).set_delay(0.46)
 	_animation.tween_property(self, "scale", Vector2.ONE, 0.25).set_delay(0.19).set_trans(Tween.TRANS_SINE)
 	if is_inside_tree():
-		get_tree().create_timer(0.75).timeout.connect(func() -> void:
+		get_tree().create_timer(1.6).timeout.connect(func() -> void:
 			if my_token == _status_token and is_inside_tree():
+				_status.add_theme_font_size_override("font_size", 18 if custom_minimum_size.x < 150.0 else 23)
 				_status.text = "Playing…"
 		)
 
@@ -113,6 +118,7 @@ func set_waiting_for_reveal() -> void:
 
 
 func prepare_live_reveal() -> void:
+	_status.add_theme_font_size_override("font_size", 18 if custom_minimum_size.x < 150.0 else 23)
 	_status_token += 1
 	score = 0
 	if _animation != null and _animation.is_valid():

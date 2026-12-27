@@ -150,7 +150,7 @@ func test_character_creator_autofills_pending_room_code() -> Variant:
 			NetClient.set("pending_join_room_code", "28ve")
 			var tree := Engine.get_main_loop() as SceneTree
 			tree.root.add_child(inst)
-			ok = room_input.text == "28VE" and join_btn.disabled
+			ok = room_input.text == "28VE" and not join_btn.disabled
 			if ok:
 				name_input.text = "Alex"
 				inst.call("_sync_join_state")
@@ -161,4 +161,13 @@ func test_character_creator_autofills_pending_room_code() -> Variant:
 	inst.free()
 	if not ok:
 		return "Autofill room code or Join button enable check failed"
+	return true
+
+func test_session_highlights() -> Variant:
+	var results := {"newRecord": true, "sessionRecord": {"score": 42, "names": ["Pip"]}, "missedLongest": "quilt"}
+	var highlights := NetClientScript.round_highlights(results)
+	if not highlights.contains("Pip") or not highlights.contains("42 pts") or not highlights.contains("QUILT"):
+		return "Missing round highlights"
+	if not NetClientScript.round_highlights({"sessionRecord": null, "missedLongest": ""}).is_empty():
+		return "Unexpected record or missed word"
 	return true

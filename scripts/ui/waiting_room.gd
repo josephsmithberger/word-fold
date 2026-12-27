@@ -68,7 +68,8 @@ func _ready() -> void:
 	_select_width(BRUSH_WIDTHS[1])
 
 	if NetClient.is_online_player():
-		_play_btn.visible = false
+		_play_btn.visible = NetClient.room_phase == "results" and NetClient.last_results.get("players", {}).has(NetClient.player_id)
+		_play_btn.text = "Results"
 		set_connection_state("connected" if NetClient.is_socket_connected() else "reconnecting", NetClient.room_code)
 		if NetClient.waiting_for_next_round:
 			_heading.text = "Round in progress…"
@@ -79,6 +80,9 @@ func _ready() -> void:
 		NetClient.round_started.connect(_on_net_round_started)
 		NetClient.round_results_received.connect(_on_net_round_results)
 		NetClient.room_closed.connect(_on_net_room_closed)
+		# A new round can arrive while the result scene is being replaced.
+		if NetClient.room_phase == "playing" and NetClient.current_board != null and not NetClient.waiting_for_next_round:
+			_on_net_round_started.call_deferred(NetClient.current_board, NetClient.current_round, NetClient.current_round_seconds, 0, 0, 0)
 
 	# Subtle entrance animation
 	_dialog.modulate.a = 0.0
@@ -229,6 +233,12 @@ func _on_edit_pressed() -> void:
 
 
 func _on_play_board_pressed() -> void:
+	if NetClient.is_online_player():
+		if NetClient.room_phase == "results":
+			var recap := preload("res://scenes/solo/solo_game.tscn").instantiate() as SoloGame
+			recap.online_multiplayer = true
+			get_tree().change_scene_to_node(recap)
+		return
 	on_host_starting_game(func() -> void:
 		if not is_inside_tree():
 			return

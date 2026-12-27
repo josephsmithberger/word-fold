@@ -89,7 +89,8 @@ func _ready() -> void:
 	NetClient.round_started.connect(_on_net_round_started)
 	NetClient.fold_updated.connect(_on_net_fold_updated)
 	NetClient.player_count_updated.connect(_on_net_player_count_updated)
-	NetClient.round_results_received.connect(_on_net_round_results)
+	NetClient.round_reveal_started.connect(_on_net_round_results)
+	NetClient.round_results_received.connect(_on_results_published)
 	NetClient.server_error.connect(_on_net_server_error)
 
 	NetClient.host_create_room(_config)
@@ -117,8 +118,10 @@ func _exit_tree() -> void:
 		NetClient.fold_updated.disconnect(_on_net_fold_updated)
 	if NetClient.player_count_updated.is_connected(_on_net_player_count_updated):
 		NetClient.player_count_updated.disconnect(_on_net_player_count_updated)
-	if NetClient.round_results_received.is_connected(_on_net_round_results):
-		NetClient.round_results_received.disconnect(_on_net_round_results)
+	if NetClient.round_results_received.is_connected(_on_results_published):
+		NetClient.round_results_received.disconnect(_on_results_published)
+	if NetClient.round_reveal_started.is_connected(_on_net_round_results):
+		NetClient.round_reveal_started.disconnect(_on_net_round_results)
 	if NetClient.server_error.is_connected(_on_net_server_error):
 		NetClient.server_error.disconnect(_on_net_server_error)
 
@@ -231,8 +234,15 @@ func _on_net_fold_updated(side: int, folded: bool, _folded_sides: Array, _pid: S
 		_board.refresh_tiles()
 
 
-func _on_net_player_count_updated(pid: String, _word_count: int) -> void:
-	on_network_word_found(pid, "")
+func _on_net_player_count_updated(pid: String, _word_count: int, word: String) -> void:
+	on_network_word_found(pid, word)
+
+
+func _on_results_published(results: Dictionary) -> void:
+	# The server releases the standings to all screens in the same broadcast.
+	_reveal_token += 1
+	_last_tally = NetClientScript.build_tally_from_results(results)
+	_finalize_winner_presentation(_last_tally)
 
 
 func _on_net_round_results(results: Dictionary) -> void:
@@ -438,6 +448,7 @@ func on_network_round_starting(board_data: BoardData = null, skip_countdown: boo
 		if my_token != _reveal_token or not is_inside_tree():
 			return
 		_square.show()
+		_square.queue_sort()
 		_square.pivot_offset = _square.size * 0.5
 		_square.scale = Vector2.ONE * 0.88
 		_square.modulate.a = 0.0
@@ -664,7 +675,7 @@ func _run_reveal_ceremony(tally: Dictionary, token: int) -> void:
 		await get_tree().create_timer(0.55).timeout
 		if token != _reveal_token or not is_inside_tree():
 			return
-		_finalize_winner_presentation(tally)
+		_complete_reveal(tally)
 		return
 
 	await get_tree().create_timer(0.50).timeout
@@ -831,7 +842,7 @@ func _run_reveal_ceremony(tally: Dictionary, token: int) -> void:
 	await get_tree().create_timer(0.55).timeout
 	if token != _reveal_token or not is_inside_tree():
 		return
-	_finalize_winner_presentation(tally)
+	_complete_reveal(tally)
 
 
 func _create_reveal_row(pid: String, pinfo: Dictionary) -> RevealRow:
@@ -862,7 +873,15 @@ func _skip_reveal() -> void:
 	if _last_tally.is_empty():
 		return
 	_reveal_token += 1
-	_finalize_winner_presentation(_last_tally)
+	_complete_reveal(_last_tally)
+
+
+func _complete_reveal(tally: Dictionary) -> void:
+	_skip_btn.hide()
+	if NetClient.is_online_host() and NetClient.room_phase == "revealing":
+		NetClient.host_complete_reveal()
+	else:
+		_finalize_winner_presentation(tally)
 
 
 func _finalize_winner_presentation(tally: Dictionary) -> void:
@@ -882,6 +901,18 @@ func _finalize_winner_presentation(tally: Dictionary) -> void:
 		_show_spotlight_entry(best_word, "BEST WORD OF THE ROUND", Color("#ffd54f"), true)
 	else:
 		_word_spotlight.visible = false
+
+	var highlights := str(tally.get("highlights", ""))
+	if not highlights.is_empty():
+		if _word_spotlight.visible:
+			_spot_detail.text += "\n" + highlights
+		else:
+			_word_spotlight.show()
+			_spot_phase.text = "ROUND HIGHLIGHTS"
+			_spot_word.text = ""
+			_spot_points.text = ""
+			_spot_mult.hide()
+			_spot_detail.text = highlights
 
 	# Ensure every player has a row, then reorder descending by standing
 	for i in standings_order.size():

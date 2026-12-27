@@ -77,7 +77,8 @@ func _setup_rig() -> void:
 			_face_material = StandardMaterial3D.new()
 		_face_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_face_material.cull_mode = BaseMaterial3D.CULL_BACK
-		_face_material.roughness = 0.85
+		# Keep the photographed face at its original brightness under the night lighting.
+		_face_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_face_mesh.material_override = _face_material
 
 	if _anim_player != null:
